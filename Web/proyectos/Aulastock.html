@@ -32,7 +32,7 @@
   <style>
     @page {
       size: letter portrait;
-      margin: 0.28in;
+      margin: 0.25in;
     }
 
     * {
@@ -85,7 +85,7 @@
         margin: 0 !important;
         padding: 0 !important;
         font-size: 14pt !important;
-        line-height: 1.24 !important;
+        line-height: 1.18 !important;
       }
 
       #mobile-header,
@@ -105,15 +105,15 @@
 
       .letter-sheet {
         width: 100% !important;
-        min-height: 10.25in !important;
-        height: auto !important;
-        max-height: none !important;
+        height: 10.4in !important;
+        min-height: 10.4in !important;
+        max-height: 10.4in !important;
         margin: 0 !important;
-        padding: 0.1in 0.14in !important;
+        padding: 0.06in 0.1in !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        overflow: visible !important;
+        overflow: hidden !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
@@ -136,15 +136,15 @@
       .letter-sheet h2 {
         font-size: 16pt !important;
         font-weight: 700 !important;
-        line-height: 1.18 !important;
-        margin-bottom: 0.06in !important;
+        line-height: 1.14 !important;
+        margin-bottom: 0.03in !important;
       }
 
       .letter-sheet h3 {
         font-size: 16pt !important;
         font-weight: 700 !important;
-        line-height: 1.18 !important;
-        margin-bottom: 0.04in !important;
+        line-height: 1.14 !important;
+        margin-bottom: 0.02in !important;
       }
 
       .letter-sheet p,
@@ -153,12 +153,12 @@
       .letter-sheet th,
       .letter-sheet .body-14 {
         font-size: 14pt !important;
-        line-height: 1.24 !important;
+        line-height: 1.16 !important;
       }
 
       .letter-sheet .badge-label {
-        font-size: 10pt !important;
-        line-height: 1.2 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.1 !important;
       }
 
       .kpi-card,
@@ -188,66 +188,52 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 0.25in 0.18in !important;
+        padding: 0.22in 0.16in !important;
       }
       #portada h1 {
         font-size: 24pt !important;
-        line-height: 1.18 !important;
+        line-height: 1.16 !important;
       }
       #portada p.lead {
         font-size: 14pt !important;
-        line-height: 1.35 !important;
-        margin-top: 0.15in !important;
+        line-height: 1.3 !important;
+        margin-top: 0.14in !important;
       }
       #portada .kpi-stack {
         gap: 0.14in !important;
-        margin-top: 0.18in !important;
+        margin-top: 0.16in !important;
       }
       #portada .kpi-card {
-        padding: 0.14in 0.18in !important;
+        padding: 0.15in 0.18in !important;
       }
       #portada .kpi-val {
         font-size: 18pt !important;
-        line-height: 1.2 !important;
+        line-height: 1.18 !important;
       }
       #portada .kpi-sub {
         font-size: 14pt !important;
       }
 
       #indice .indice-list {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.06in !important;
-        margin-top: 0.1in !important;
+        justify-content: space-between;
+        gap: 0.03in !important;
+        margin-top: 0.06in !important;
       }
       #indice .indice-item {
-        padding: 0.06in 0.1in !important;
+        padding: 0.04in 0.08in !important;
         align-items: center !important;
       }
       #indice .indice-item p:first-child {
         font-size: 16pt !important;
         font-weight: 700 !important;
-        line-height: 1.18 !important;
+        line-height: 1.12 !important;
       }
       #indice .indice-item p:last-child {
         font-size: 14pt !important;
-        line-height: 1.22 !important;
-      }
-
-      #seccion-04 {
-        zoom: 0.78;
-      }
-      #seccion-05 {
-        zoom: 0.85;
-      }
-      #seccion-06 {
-        zoom: 0.76;
-      }
-      #seccion-07 {
-        zoom: 0.74;
-      }
-      #seccion-08-09 {
-        zoom: 0.73;
+        line-height: 1.14 !important;
       }
 
       #seccion-01 .sec-cards,
@@ -259,10 +245,12 @@
       #seccion-08-09 .roadmap-list {
         display: flex;
         flex-direction: column;
-        gap: 0.09in !important;
-        margin-top: 0.1in !important;
+        gap: 0.05in !important;
+        margin-top: 0.05in !important;
       }
 
+      .intro-box,
+      .hip-main,
       .card-item,
       .var-card,
       .role-card,
@@ -270,68 +258,86 @@
       .flow-card,
       .auto-card,
       .road-card,
-      .stack-why {
-        padding: 0.1in 0.14in !important;
+      .stack-why,
+      .question-box,
+      .note-box,
+      .hw-box {
+        padding: 0.06in 0.1in !important;
+      }
+
+      #seccion-04 p,
+      #seccion-05 li,
+      #seccion-06 p,
+      #seccion-08-09 .road-card,
+      #seccion-08-09 .hw-box {
+        font-size: 13.5pt !important;
+        line-height: 1.12 !important;
+      }
+
+      #seccion-04 h3,
+      #seccion-05 h3,
+      #seccion-06 h3,
+      #seccion-08-09 h3 {
+        font-size: 15pt !important;
+        line-height: 1.12 !important;
       }
 
       table {
         width: 100% !important;
         border-collapse: collapse !important;
-        margin-bottom: 0.08in !important;
+        margin-top: 0.04in !important;
+        margin-bottom: 0.04in !important;
       }
       table th,
       table td {
-        padding: 0.07in 0.09in !important;
-        font-size: 14pt !important;
-        line-height: 1.22 !important;
+        padding: 0.04in 0.07in !important;
+        font-size: 13.5pt !important;
+        line-height: 1.12 !important;
       }
 
       #sql-schema-container {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.09in !important;
-        margin-top: 0.09in !important;
+        justify-content: space-between;
+        gap: 0.06in !important;
+        margin-top: 0.06in !important;
       }
       .sql-card-title {
         font-size: 14pt !important;
-        padding: 0.06in 0.12in !important;
+        padding: 0.04in 0.1in !important;
       }
       pre {
-        padding: 0.08in 0.12in !important;
+        padding: 0.06in 0.1in !important;
         white-space: pre-wrap !important;
         word-break: break-word !important;
       }
       pre code {
-        font-size: 11.5pt !important;
-        line-height: 1.26 !important;
+        font-size: 11pt !important;
+        line-height: 1.18 !important;
       }
 
-      #referencias {
-        zoom: 0.84;
-        min-height: 12.1in !important;
+      #referencias ul {
+        flex: 1;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
-      }
-      #referencias ul {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.1in !important;
-        margin-top: 0.14in !important;
-        margin-bottom: 0.14in !important;
+        gap: 0.08in !important;
+        margin-top: 0.12in !important;
+        margin-bottom: 0.12in !important;
       }
       #referencias ul > li + li {
         margin-top: 0 !important;
       }
       #referencias li {
-        padding: 0.09in 0.14in !important;
+        padding: 0.11in 0.14in !important;
         font-size: 14pt !important;
         line-height: 1.24 !important;
         word-break: break-word !important;
       }
       #referencias .ref-footer {
         margin-top: auto !important;
-        padding-top: 0.12in !important;
+        padding-top: 0.1in !important;
         font-size: 14pt !important;
       }
     }
@@ -454,7 +460,7 @@
     </section>
 
     <section id="indice" class="letter-sheet rounded-2xl border border-slate-200 p-6 shadow-sm">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
         <div>
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">INVESTIGACIÓN Y ARQUITECTURA TÉCNICA</span>
           <h2 class="font-display text-lg font-bold text-slate-900 mt-0.5">Índice</h2>
@@ -462,7 +468,7 @@
         <span class="badge-label text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">11 Apartados</span>
       </div>
 
-      <div class="indice-list flex flex-col gap-2 mt-3.5">
+      <div class="indice-list flex flex-col gap-2 mt-3">
         <a href="#seccion-01" class="indice-item flex items-start gap-2.5 p-2 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-conalep/40 transition">
           <span class="badge-label w-6 h-6 rounded bg-conalep text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
           <div>
@@ -555,45 +561,45 @@
 
     <section id="seccion-01" class="letter-sheet rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div>
-        <div class="flex items-center gap-2 mb-1.5">
+        <div class="flex items-center gap-2 mb-1">
           <span class="badge-label px-2.5 py-0.5 rounded bg-conalep text-white font-display font-bold text-xs tracking-wider">01</span>
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">RESUMEN EJECUTIVO DEL PROYECTO</span>
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Objetivo y Características Clave</h2>
 
-        <div class="intro-box mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm leading-relaxed space-y-2">
+        <div class="intro-box mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm leading-relaxed space-y-1.5">
           <p>
             El objetivo es desarrollar una <strong>aplicación web progresiva (PWA)</strong> para la gestión y préstamo en tiempo real de materiales y herramientas de talleres/laboratorios escolares para una población aproximada de <strong>2,500 apx de alumnos</strong>.
           </p>
-          <p class="text-sm text-slate-600 bg-white p-2.5 rounded-lg border border-slate-200">
+          <p class="text-sm text-slate-600 bg-white p-2 rounded-lg border border-slate-200">
             (Una PWA-Progressive Web App o aplicación web progresiva- es una aplicación web creada con tecnologías estándar (HTML, CSS y JavaScript) que se abre en el navegador pero puede instalarse en el dispositivo y comportarse como una app nativa).
           </p>
         </div>
       </div>
 
-      <div class="sec-cards flex flex-col gap-3 mt-3">
-        <div class="card-item p-3.5 rounded-xl border border-slate-200 bg-white">
+      <div class="sec-cards flex flex-col gap-2.5 mt-2">
+        <div class="card-item p-3 rounded-xl border border-slate-200 bg-white">
           <h3 class="font-display font-bold text-base text-slate-900">Inventario en Tiempo Real con Referencia Visual</h3>
           <p class="text-sm text-slate-600 mt-1 leading-relaxed">
             Visualización instantánea de disponibilidad por taller/laboratorio acompañada de fotografías fijas de ejemplo para evitar confusiones en componentes (por ejemplo, diferenciar una resistencia electrónica de una resistencia térmica).
           </p>
         </div>
 
-        <div class="card-item p-3.5 rounded-xl border border-slate-200 bg-white">
+        <div class="card-item p-3 rounded-xl border border-slate-200 bg-white">
           <h3 class="font-display font-bold text-base text-slate-900">Sistema de Apartado con Caducidad Autónoma</h3>
           <p class="text-sm text-slate-600 mt-1 leading-relaxed">
             Reserva temporal de 4 minutos para que el alumno acuda al mostrador; liberación automática si no se recoge a tiempo.
           </p>
         </div>
 
-        <div class="card-item p-3.5 rounded-xl border border-slate-200 bg-white">
+        <div class="card-item p-3 rounded-xl border border-slate-200 bg-white">
           <h3 class="font-display font-bold text-base text-slate-900">Integración con Credencial Institucional</h3>
           <p class="text-sm text-slate-600 mt-1 leading-relaxed">
             Uso del código de barras de la credencial oficial (credencial.conalepmex.edu.mx) para validar vigencia y automatizar el registro y entrega.
           </p>
         </div>
 
-        <div class="card-item p-3.5 rounded-xl border border-slate-200 bg-white">
+        <div class="card-item p-3 rounded-xl border border-slate-200 bg-white">
           <h3 class="font-display font-bold text-base text-slate-900">Arquitectura Híbrida de Costo Cero</h3>
           <p class="text-sm text-slate-600 mt-1 leading-relaxed">
             Diseño optimizado para operar dentro de las capas gratuitas ($0USD/mes) de servicios en la nube de alta disponibilidad, evitando caídas en horas pico (cambios de módulo).
@@ -604,67 +610,67 @@
 
     <section id="seccion-02" class="letter-sheet rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div>
-        <div class="flex items-center gap-2 mb-1.5">
+        <div class="flex items-center gap-2 mb-1">
           <span class="badge-label px-2.5 py-0.5 rounded bg-conalep text-white font-display font-bold text-xs tracking-wider">02</span>
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">ARQUITECTURA HÍBRIDA Y SERVICIOS RECOMENDADOS</span>
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Cuatro Capas y Estabilidad con 2,500 Alumnos</h2>
-        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
           Para soportar picos de concurrencia sin pagar servidores dedicados tradicionales, se divide el sistema en cuatro capas independientes que aprovechan lo mejor de cada proveedor:
         </p>
 
-        <div class="mt-3 rounded-xl border border-slate-200 overflow-hidden">
+        <div class="mt-2 rounded-xl border border-slate-200 overflow-hidden">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-900 text-white">
-                <th class="py-2 px-2.5 font-display font-semibold">Capa del Sistema</th>
-                <th class="py-2 px-2.5 font-display font-semibold">Servicio</th>
-                <th class="py-2 px-2.5 font-display font-semibold">Función Principal</th>
-                <th class="py-2 px-2.5 font-display font-semibold">Capacidad Gratuita</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Capa del Sistema</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Servicio</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Función Principal</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Capacidad Gratuita</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 bg-white">
               <tr>
-                <td class="py-2 px-2.5 font-semibold text-slate-900 align-top">Frontend (PWA)</td>
-                <td class="py-2 px-2.5 font-semibold text-orange-700 align-top">Cloudflare Pages</td>
-                <td class="py-2 px-2.5 text-slate-600 align-top">Aloja la interfaz para alumnos y encargados. Al ser una PWA, puede instalarse en celulares sin pasar por Play Store/App Store.</td>
-                <td class="py-2 px-2.5 text-slate-700 align-top">Ancho de banda ilimitado, SSL automático y red global (CDN) ultrarrápida.</td>
+                <td class="py-1.5 px-2 font-semibold text-slate-900 align-top">Frontend (PWA)</td>
+                <td class="py-1.5 px-2 font-semibold text-orange-700 align-top">Cloudflare Pages</td>
+                <td class="py-1.5 px-2 text-slate-600 align-top">Aloja la interfaz para alumnos y encargados. Al ser una PWA, puede instalarse en celulares sin pasar por Play Store/App Store.</td>
+                <td class="py-1.5 px-2 text-slate-700 align-top">Ancho de banda ilimitado, SSL automático y red global (CDN) ultrarrápida.</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-semibold text-slate-900 align-top">Backend Lógico</td>
-                <td class="py-2 px-2.5 font-semibold text-orange-700 align-top">Cloudflare Workers</td>
-                <td class="py-2 px-2.5 text-slate-600 align-top">Procesa solicitudes de apartado, consulta vigencia de CONALEP, evita duplicados y limpia reservas vencidas.</td>
-                <td class="py-2 px-2.5 text-slate-700 align-top">100,000 peticiones/día gratis y tareas programadas (Cron Triggers).</td>
+                <td class="py-1.5 px-2 font-semibold text-slate-900 align-top">Backend Lógico</td>
+                <td class="py-1.5 px-2 font-semibold text-orange-700 align-top">Cloudflare Workers</td>
+                <td class="py-1.5 px-2 text-slate-600 align-top">Procesa solicitudes de apartado, consulta vigencia de CONALEP, evita duplicados y limpia reservas vencidas.</td>
+                <td class="py-1.5 px-2 text-slate-700 align-top">100,000 peticiones/día gratis y tareas programadas (Cron Triggers).</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-semibold text-slate-900 align-top">Base de Datos y Realtime</td>
-                <td class="py-2 px-2.5 font-semibold text-emerald-700 align-top">Supabase (PostgreSQL)</td>
-                <td class="py-2 px-2.5 text-slate-600 align-top">Almacena datos de texto de alumnos, herramientas, historial y transmite cambios en vivo.</td>
-                <td class="py-2 px-2.5 text-slate-700 align-top">500 MB (+100,000 registros), 200 conexiones simultáneas Realtime y 50,000 usuarios activos/mes.</td>
+                <td class="py-1.5 px-2 font-semibold text-slate-900 align-top">Base de Datos y Realtime</td>
+                <td class="py-1.5 px-2 font-semibold text-emerald-700 align-top">Supabase (PostgreSQL)</td>
+                <td class="py-1.5 px-2 text-slate-600 align-top">Almacena datos de texto de alumnos, herramientas, historial y transmite cambios en vivo.</td>
+                <td class="py-1.5 px-2 text-slate-700 align-top">500 MB (+100,000 registros), 200 conexiones simultáneas Realtime y 50,000 usuarios activos/mes.</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-semibold text-slate-900 align-top">Almacenamiento Imágenes</td>
-                <td class="py-2 px-2.5 font-semibold text-orange-700 align-top">Cloudflare R2</td>
-                <td class="py-2 px-2.5 text-slate-600 align-top">Aloja fotografías fijas de referencia sin saturar la base de datos.</td>
-                <td class="py-2 px-2.5 text-slate-700 align-top">10 GB gratis/mes y cero costo por transferencia/descargas (egress).</td>
+                <td class="py-1.5 px-2 font-semibold text-slate-900 align-top">Almacenamiento Imágenes</td>
+                <td class="py-1.5 px-2 font-semibold text-orange-700 align-top">Cloudflare R2</td>
+                <td class="py-1.5 px-2 text-slate-600 align-top">Aloja fotografías fijas de referencia sin saturar la base de datos.</td>
+                <td class="py-1.5 px-2 text-slate-700 align-top">10 GB gratis/mes y cero costo por transferencia/descargas (egress).</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="stack-why mt-3 rounded-xl bg-conalep-light/60 border border-conalep-border p-3.5">
+      <div class="stack-why mt-2 rounded-xl bg-conalep-light/60 border border-conalep-border p-3">
         <h3 class="font-display font-bold text-base text-conalep-dark">¿Por qué este stack no se cae ni se llena con 2,500 alumnos?</h3>
-        <div class="flex flex-col gap-2.5 mt-2">
-          <div class="bg-white rounded-lg p-2.5 border border-conalep-border/70">
+        <div class="flex flex-col gap-1.5 mt-1.5">
+          <div class="bg-white rounded-lg p-2 border border-conalep-border/70">
             <p class="font-display font-bold text-sm text-slate-900">Concurrencia controlada</p>
-            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">
+            <p class="text-sm text-slate-600 mt-0.5 leading-snug">
               Aunque la matrícula total es de 2,500 apx de estudiantes, el tráfico es asíncrono y por turnos. En un cambio de clase extremo, conectarán entre 80 y 150 alumnos simultáneamente al taller correspondiente, manténdose debajo del límite de 200 conexiones en vivo de Supabase.
             </p>
           </div>
-          <div class="bg-white rounded-lg p-2.5 border border-conalep-border/70">
+          <div class="bg-white rounded-lg p-2 border border-conalep-border/70">
             <p class="font-display font-bold text-sm text-slate-900">Ahorro masivo de espacio</p>
-            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">
+            <p class="text-sm text-slate-600 mt-0.5 leading-snug">
               Al separar las imágenes fijas hacia Cloudflare R2 (10 GB) y guardar en Supabase únicamente la URL de texto de cada foto (https://...), los 500 MB de PostgreSQL quedan libres exclusivamente para datos textuales, rindiendo para años de operación escolar.
             </p>
           </div>
@@ -750,42 +756,42 @@
           Para que el desarrollo sea rápido, moderno y fácil de mantener por estudiantes o docentes, todo el ecosistema se unifica principalmente alrededor de JavaScript/TypeScript y SQL:
         </p>
 
-        <div class="mt-4 rounded-xl border border-slate-200 overflow-hidden">
+        <div class="mt-3 rounded-xl border border-slate-200 overflow-hidden">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-conalep text-white">
-                <th class="py-2.5 px-3 font-display font-semibold">Capa/Módulo</th>
-                <th class="py-2.5 px-3 font-display font-semibold">Lenguajes y Tecnologías</th>
-                <th class="py-2.5 px-3 font-display font-semibold">Para qué se utiliza</th>
+                <th class="py-2 px-2.5 font-display font-semibold">Capa/Módulo</th>
+                <th class="py-2 px-2.5 font-display font-semibold">Lenguajes y Tecnologías</th>
+                <th class="py-2 px-2.5 font-display font-semibold">Para qué se utiliza</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 bg-white">
               <tr>
-                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Interfaz de Usuario (Frontend PWA)</td>
-                <td class="py-3 px-3 font-mono text-xs text-slate-800 align-top">HTML5, CSS3 (Tailwind CSS) y TypeScript/JavaScript con React (o Next.js/Vite)</td>
-                <td class="py-3 px-3 text-slate-600 align-top leading-relaxed">Construye tanto la vista móvil de los alumnos como el panel web de mostrador para los encargados. Tailwind permite diseñar rápido y responsivo para celulares y PC.</td>
+                <td class="py-2.5 px-2.5 font-semibold text-slate-900 align-top">Interfaz de Usuario (Frontend PWA)</td>
+                <td class="py-2.5 px-2.5 font-mono text-xs text-slate-800 align-top">HTML5, CSS3 (Tailwind CSS) y TypeScript/JavaScript con React (o Next.js/Vite)</td>
+                <td class="py-2.5 px-2.5 text-slate-600 align-top leading-relaxed">Construye tanto la vista móvil de los alumnos como el panel web de mostrador para los encargados. Tailwind permite diseñar rápido y responsivo para celulares y PC.</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Escaneo de Códigos de Barras</td>
-                <td class="py-3 px-3 font-mono text-xs text-slate-800 align-top">JavaScript (html5-qrcode o ZXing) + Eventos de teclado estándar</td>
-                <td class="py-3 px-3 text-slate-600 align-top leading-relaxed">Lee el código de barras de la credencial desde la cámara del celular o recibe la lectura instantánea de un lector USB de pistola (que funciona como teclado).</td>
+                <td class="py-2.5 px-2.5 font-semibold text-slate-900 align-top">Escaneo de Códigos de Barras</td>
+                <td class="py-2.5 px-2.5 font-mono text-xs text-slate-800 align-top">JavaScript (html5-qrcode o ZXing) + Eventos de teclado estándar</td>
+                <td class="py-2.5 px-2.5 text-slate-600 align-top leading-relaxed">Lee el código de barras de la credencial desde la cámara del celular o recibe la lectura instantánea de un lector USB de pistola (que funciona como teclado).</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Servidor/Lógica (Cloudflare Workers)</td>
-                <td class="py-3 px-3 font-mono text-xs text-slate-800 align-top">TypeScript/JavaScript (Runtime V8)</td>
-                <td class="py-3 px-3 text-slate-600 align-top leading-relaxed">Extrae los datos del HTML de credencial.conalepmex.edu.mx (Web Scraping ligero), valida reglas de negocio y ejecuta el Cron de limpieza cada minuto.</td>
+                <td class="py-2.5 px-2.5 font-semibold text-slate-900 align-top">Servidor/Lógica (Cloudflare Workers)</td>
+                <td class="py-2.5 px-2.5 font-mono text-xs text-slate-800 align-top">TypeScript/JavaScript (Runtime V8)</td>
+                <td class="py-2.5 px-2.5 text-slate-600 align-top leading-relaxed">Extrae los datos del HTML de credencial.conalepmex.edu.mx (Web Scraping ligero), valida reglas de negocio y ejecuta el Cron de limpieza cada minuto.</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Base de Datos y Transacciones</td>
-                <td class="py-3 px-3 font-mono text-xs text-slate-800 align-top">SQL (PostgreSQL) y PL/pgSQL</td>
-                <td class="py-3 px-3 text-slate-600 align-top leading-relaxed">Define las tablas, relaciones, políticas de seguridad (Row Level Security) y funciones atómicas para evitar que dos alumnos aparten el último material al mismo tiempo.</td>
+                <td class="py-2.5 px-2.5 font-semibold text-slate-900 align-top">Base de Datos y Transacciones</td>
+                <td class="py-2.5 px-2.5 font-mono text-xs text-slate-800 align-top">SQL (PostgreSQL) y PL/pgSQL</td>
+                <td class="py-2.5 px-2.5 text-slate-600 align-top leading-relaxed">Define las tablas, relaciones, políticas de seguridad (Row Level Security) y funciones atómicas para evitar que dos alumnos aparten el último material al mismo tiempo.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="note-box mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+      <div class="note-box mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
         <strong class="text-slate-900">Ventaja del ecosistema unificado:</strong> Al compartir tipado entre el Frontend PWA y los Cloudflare Workers mediante TypeScript, se previenen errores de estructura de datos en las peticiones y se agiliza el mantenimiento técnico por estudiantes o docentes.
       </div>
     </section>
@@ -797,25 +803,25 @@
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">ROLES DE USUARIO Y PANEL DE ADMINISTRACIÓN</span>
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Perfiles del Sistema y Modo Mostrador</h2>
-        <p class="text-sm text-slate-600 mt-1">
+        <p class="text-sm text-slate-600 mt-0.5">
           El sistema no requiere dos aplicaciones separadas; es una misma aplicación web que cambia de vista automáticamente según el rol asignado al usuario al iniciar sesión:
         </p>
 
-        <h3 class="font-display font-bold text-base text-slate-900 mt-3 mb-2">A. Roles del Sistema</h3>
-        <div class="roles-list flex flex-col gap-2">
-          <div class="role-card p-3 rounded-lg border border-slate-200 bg-slate-50">
+        <h3 class="font-display font-bold text-base text-slate-900 mt-1.5 mb-1">A. Roles del Sistema</h3>
+        <div class="roles-list flex flex-col gap-1.5">
+          <div class="role-card p-2.5 rounded-lg border border-slate-200 bg-slate-50">
             <p class="font-display font-bold text-sm text-slate-900">Alumno (student): <span class="font-normal text-slate-600">Solo puede ver disponibilidad de talleres, ver fotos de referencia, apartar materiales por 4 minutos y consultar su historial o adeudos propios.</span></p>
           </div>
-          <div class="role-card p-3 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="role-card p-2.5 rounded-lg border border-slate-200 bg-slate-50">
             <p class="font-display font-bold text-sm text-slate-900">Encargado de Taller / Almacenista (staff): <span class="font-normal text-slate-600">Personal o becarios que atienden en ventanilla. Tienen acceso al Modo Mostrador exclusivamente de su taller asignado.</span></p>
           </div>
-          <div class="role-card p-3 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="role-card p-2.5 rounded-lg border border-slate-200 bg-slate-50">
             <p class="font-display font-bold text-sm text-slate-900">Administrador General (admin): <span class="font-normal text-slate-600">Jefe de talleres o docentes responsables. Tienen control total sobre todos los talleres, altas/bajas de encargados, reportes globales y edición de catálogo.</span></p>
           </div>
         </div>
       </div>
 
-      <div class="desk-list flex flex-col gap-2 mt-3">
+      <div class="desk-list flex flex-col gap-1.5 mt-1.5">
         <div>
           <h3 class="font-display font-bold text-base text-slate-900">B. ¿Cómo funciona el Panel de Mostrador para los que prestan?</h3>
           <p class="text-sm text-slate-600 mt-0.5">
@@ -823,19 +829,19 @@
           </p>
         </div>
 
-        <div class="desk-card p-3 rounded-lg border border-slate-200 bg-white">
+        <div class="desk-card p-2.5 rounded-lg border border-slate-200 bg-white">
           <p class="font-display font-bold text-sm text-slate-900">1. Escáner Rápido de Entrega (Modo Pistola USB o Cámara)</p>
           <p class="text-sm text-slate-600 mt-0.5 leading-snug">Un campo de búsqueda siempre activo en pantalla: al pasar la credencial del alumno por el lector de código de barras USB, aparece al instante su nombre, foto/datos de carrera, si tiene adeudos previos y el material que tiene apartado en ese momento. Con un clic (o presionando Enter), confirma la entrega (CHECKED_OUT) y el material queda registrado a nombre del alumno.</p>
         </div>
-        <div class="desk-card p-3 rounded-lg border border-slate-200 bg-white">
+        <div class="desk-card p-2.5 rounded-lg border border-slate-200 bg-white">
           <p class="font-display font-bold text-sm text-slate-900">2. Monitor de Apartados en Vivo (Cuenta Regresiva)</p>
           <p class="text-sm text-slate-600 mt-0.5 leading-snug">Lista en tiempo real de los alumnos que acaban de apartar algo y vienen en camino al mostrador (mostrando los segundos restantes de sus 4 minutos). Si un alumno llega justo cuando el tiempo está por expirar, el encargado puede entregarlo sin problema.</p>
         </div>
-        <div class="desk-card p-3 rounded-lg border border-slate-200 bg-white">
+        <div class="desk-card p-2.5 rounded-lg border border-slate-200 bg-white">
           <p class="font-display font-bold text-sm text-slate-900">3. Gestión de Inventario y Catálogo</p>
           <p class="text-sm text-slate-600 mt-0.5 leading-snug">Permite dar de alta nuevas herramientas, ajustar cantidades disponibles, marcar equipos en Mantenimiento/Dañado (para que nadie los aparte mientras se reparan) y asignar las fotografías fijas de referencia desde Cloudflare R2.</p>
         </div>
-        <div class="desk-card p-3 rounded-lg border border-slate-200 bg-white">
+        <div class="desk-card p-2.5 rounded-lg border border-slate-200 bg-white">
           <p class="font-display font-bold text-sm text-slate-900">4. Control de Adeudos y Reposiciones</p>
           <p class="text-sm text-slate-600 mt-0.5 leading-snug">Permite registrar si un alumno extravió o dañó una pieza, anotar el acuerdo de reposición o pago, y aplicar o levantar bloqueos administrativos en caso de incumplimiento.</p>
         </div>
@@ -849,15 +855,15 @@
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">FLUJO DE FUNCIONAMIENTO E INTEGRACIÓN CON CREDENCIAL</span>
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Flujo A (Registro) y Flujo B (Apartado y Entrega)</h2>
-        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+        <p class="text-sm text-slate-600 mt-0.5 leading-snug">
           El código de barras impreso en la credencial del alumno contiene una URL con la estructura: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-conalep">https://credencial.conalepmex.edu.mx/alumno/vigencia/'CURP'</code>. Este mecanismo permite eliminar formularios manuales y evitar suplantación de identidad mediante dos flujos:
         </p>
       </div>
 
-      <div class="flows-wrap flex flex-col gap-3 mt-2.5">
-        <div class="flow-card rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-          <h3 class="font-display font-bold text-base text-blue-800 pb-1.5 mb-2 border-b border-slate-200">Flujo A: Registro Único del Alumno (Onboarding)</h3>
-          <ol class="space-y-1.5 text-sm text-slate-700 leading-snug list-decimal list-inside">
+      <div class="flows-wrap flex flex-col gap-2 mt-1.5">
+        <div class="flow-card rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <h3 class="font-display font-bold text-base text-blue-800 pb-1 mb-1.5 border-b border-slate-200">Flujo A: Registro Único del Alumno (Onboarding)</h3>
+          <ol class="space-y-1 text-sm text-slate-700 leading-snug list-decimal list-inside">
             <li>El alumno ingresa a la aplicación web desde su celular y selecciona "Registrarme con mi credencial".</li>
             <li>Escanea el código de barras de su credencial física con la cámara (usando librerías ligeras como html5-qrcode) o pega el enlace.</li>
             <li>El Cloudflare Worker recibe el enlace, extrae la CURP y realiza una petición HTTP al portal oficial del CONALEP.</li>
@@ -866,9 +872,9 @@
           </ol>
         </div>
 
-        <div class="flow-card rounded-xl border border-conalep-border bg-conalep-light/40 p-3.5">
-          <h3 class="font-display font-bold text-base text-conalep-dark pb-1.5 mb-2 border-b border-conalep-border">Flujo B: Apartado de 4 Minutos y Entrega en Mostrador</h3>
-          <ol class="space-y-1.5 text-sm text-slate-700 leading-snug list-decimal list-inside">
+        <div class="flow-card rounded-xl border border-conalep-border bg-conalep-light/40 p-3">
+          <h3 class="font-display font-bold text-base text-conalep-dark pb-1 mb-1.5 border-b border-conalep-border">Flujo B: Apartado de 4 Minutos y Entrega en Mostrador</h3>
+          <ol class="space-y-1 text-sm text-slate-700 leading-snug list-decimal list-inside">
             <li>Selección Visual (Tiempo Real): El alumno entra a su taller (ej. Taller de Mecatrónica), revisa la foto fija de ejemplo del componente para asegurarse de pedir el correcto y presiona "Apartar". Se ejecuta una transacción atómica en PostgreSQL que cambia el estado a RESERVED y fija expires_at = NOW() + INTERVAL '4 minutes'.</li>
             <li>Cuenta Regresiva: En la pantalla del alumno aparece un temporizador de 4:00 minutos y un código rápido. Para los demás alumnos, el artículo pasa en tiempo real a estado "Apartado".</li>
             <li>Recepción en Taller: El alumno llega al mostrador con su credencial física. El encargado pasa un lector de código de barras USB (o cámara de tablet/celular) sobre la credencial.</li>
@@ -885,36 +891,36 @@
           <span class="badge-label text-[10px] font-bold uppercase tracking-widest text-conalep">ESTRATEGIAS DE AUTONOMÍA, OPTIMIZACIÓN Y PROTECCIÓN</span>
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Imágenes Fijas, Caducidad, Cuotas y Anti-Abuso</h2>
-        <p class="text-sm text-slate-600 mt-1">
+        <p class="text-sm text-slate-600 mt-0.5">
           Para que el sistema funcione sin intervención de administradores y resista usos indebidos:
         </p>
       </div>
 
-      <div class="auto-list flex flex-col gap-2.5 mt-2">
-        <div class="auto-card p-3 rounded-xl border border-slate-200 bg-slate-50">
+      <div class="auto-list flex flex-col gap-1.5 mt-1.5">
+        <div class="auto-card p-2.5 rounded-xl border border-slate-200 bg-slate-50">
           <h3 class="font-display font-bold text-base text-slate-900">1. Catálogo de Imágenes Fijas en Cloudflare R2</h3>
-          <p class="text-sm text-slate-600 mt-1 leading-snug">
+          <p class="text-sm text-slate-600 mt-0.5 leading-snug">
             <strong>Imágenes estáticas de referencia:</strong> Se sube un conjunto fijo de fotografías ilustrativas al bucket de Cloudflare R2 (una imagen representativa por tipo de herramienta o componente) para que los alumnos identifiquen visualmente lo que van a pedir. <strong>Caché en navegador:</strong> Al ser imágenes fijas que rara vez cambian, se sirven con encabezados de caché largo para que el celular del alumno las descargue una sola vez y no consuma datos móviles en consultas futuras.
           </p>
         </div>
 
-        <div class="auto-card p-3 rounded-xl border border-slate-200 bg-slate-50">
+        <div class="auto-card p-2.5 rounded-xl border border-slate-200 bg-slate-50">
           <h3 class="font-display font-bold text-base text-slate-900">2. Doble Mecanismo de Caducidad (Híbrido)</h3>
-          <p class="text-sm text-slate-600 mt-1 leading-snug">
+          <p class="text-sm text-slate-600 mt-0.5 leading-snug">
             <strong>Liberación Perezosa (Lazy Expiration):</strong> Cada vez que un alumno consulta el inventario o intenta apartar un artículo cuyo expires_at ya pasó, la base de datos lo libera al instante antes de responder. Esto garantiza precisión al segundo sin gastar recursos extra. <strong>Limpieza Programada (Cron Trigger):</strong> Un Cloudflare Worker se ejecuta cada 1 minuto únicamente en horario escolar (Lunes a Sábado de 7:00 AM a 9:00 PM) para limpiar cualquier apartado vencido en pantalla aunque nadie esté interactuando con ese ítem.
           </p>
         </div>
 
-        <div class="auto-card p-3 rounded-xl border border-slate-200 bg-slate-50">
+        <div class="auto-card p-2.5 rounded-xl border border-slate-200 bg-slate-50">
           <h3 class="font-display font-bold text-base text-slate-900">3. Optimización de Cuotas Gratuitas</h3>
-          <p class="text-sm text-slate-600 mt-1 leading-snug">
+          <p class="text-sm text-slate-600 mt-0.5 leading-snug">
             <strong>Suscripción por Taller:</strong> La conexión Realtime de Supabase solo se abre cuando el alumno entra a ver un taller específico y se desconecta automáticamente tras 30 segundos de inactividad o al bloquear el celular. <strong>Modo Degradado Automático:</strong> Si en un evento masivo se alcanzaran las 200 conexiones en vivo de Supabase, la app cambia automáticamente a modo polling (consulta cada 10 segundos vía Cloudflare Worker), asegurando que el servicio nunca deje de operar. <strong>Latido Anti-Pausa:</strong> Un Cron ejecutado cada 3 días realiza una consulta mínima (SELECT 1) para evitar que Supabase pause el proyecto por inactividad durante vacaciones escolares.
           </p>
         </div>
 
-        <div class="auto-card p-3 rounded-xl border border-slate-200 bg-slate-50">
+        <div class="auto-card p-2.5 rounded-xl border border-slate-200 bg-slate-50">
           <h3 class="font-display font-bold text-base text-slate-900">4. Reglas Anti-Abuso (Control Disciplinario)</h3>
-          <p class="text-sm text-slate-600 mt-1 leading-snug">
+          <p class="text-sm text-slate-600 mt-0.5 leading-snug">
             <strong>Penalización automática por incumplimiento:</strong> Si un alumno aparta un material y deja vencer los 4 minutos sin recogerlo 2 veces, el sistema bloquea su cuenta para nuevos apartados durante 10 minutos (evita que alumnos "jueguen" apartando todo el inventario). <strong>Registro de Adeudos / Reposición:</strong> Si un alumno no devuelve una herramienta al final de su módulo o la entrega dañada, se registra el adeudo en su historial para que cubra el costo o la reponga según lo acordado con el taller; sin embargo, mantendrá su derecho a seguir solicitando materiales, aplicándose una restricción únicamente si incumple el acuerdo o si el encargado determina lo contrario.
           </p>
         </div>
@@ -936,7 +942,7 @@
         <h2 class="font-display text-lg font-bold text-slate-900">Tablas SQL del Sistema</h2>
       </div>
 
-      <div id="sql-schema-container" class="mt-2.5 flex flex-col gap-2.5">
+      <div id="sql-schema-container" class="mt-2 flex flex-col gap-2">
         <div class="sql-card rounded-xl overflow-hidden border border-slate-800 bg-slate-900">
           <div class="sql-card-title px-3 py-1.5 bg-slate-800 text-sm font-semibold text-emerald-400">1. Tabla de Alumnos (poblada desde credencial CONALEP)</div>
           <pre class="p-3 text-xs font-mono text-slate-200 overflow-x-auto leading-snug"><code><span class="sql-keyword">CREATE TABLE</span> <span class="sql-table">students</span> (
@@ -986,67 +992,67 @@
         </div>
         <h2 class="font-display text-lg font-bold text-slate-900">Costos de Infraestructura, Hardware y Plan de 5 Semanas</h2>
 
-        <div class="mt-2.5 rounded-xl border border-slate-200 overflow-hidden">
+        <div class="mt-1.5 rounded-xl border border-slate-200 overflow-hidden">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-900 text-white">
-                <th class="py-2 px-2.5 font-display font-semibold">Concepto</th>
-                <th class="py-2 px-2.5 font-display font-semibold bg-conalep">Piloto y Operación Normal</th>
-                <th class="py-2 px-2.5 font-display font-semibold">Alto Crecimiento (Opcional)</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Concepto</th>
+                <th class="py-1.5 px-2 font-display font-semibold bg-conalep">Piloto y Operación Normal</th>
+                <th class="py-1.5 px-2 font-display font-semibold">Alto Crecimiento (Opcional)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 bg-white">
               <tr>
-                <td class="py-1.5 px-2.5 font-semibold text-slate-900">Cloudflare Pages (Hosting Web)</td>
-                <td class="py-1.5 px-2.5 font-bold text-conalep bg-conalep-light/30">$0 USD/mes</td>
-                <td class="py-1.5 px-2.5 text-slate-600">$0 USD/mes</td>
+                <td class="py-1 px-2 font-semibold text-slate-900">Cloudflare Pages (Hosting Web)</td>
+                <td class="py-1 px-2 font-bold text-conalep bg-conalep-light/30">$0 USD/mes</td>
+                <td class="py-1 px-2 text-slate-600">$0 USD/mes</td>
               </tr>
               <tr>
-                <td class="py-1.5 px-2.5 font-semibold text-slate-900">Cloudflare Workers (Backend/Cron)</td>
-                <td class="py-1.5 px-2.5 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (hasta 100k req/día)</td>
-                <td class="py-1.5 px-2.5 text-slate-600">$5 USD/mes (10M req/mes)</td>
+                <td class="py-1 px-2 font-semibold text-slate-900">Cloudflare Workers (Backend/Cron)</td>
+                <td class="py-1 px-2 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (hasta 100k req/día)</td>
+                <td class="py-1 px-2 text-slate-600">$5 USD/mes (10M req/mes)</td>
               </tr>
               <tr>
-                <td class="py-1.5 px-2.5 font-semibold text-slate-900">Cloudflare R2 (Fotos)</td>
-                <td class="py-1.5 px-2.5 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (10 GB + egresos gratis)</td>
-                <td class="py-1.5 px-2.5 text-slate-600">$0.015 USD/GB adicional/mes</td>
+                <td class="py-1 px-2 font-semibold text-slate-900">Cloudflare R2 (Fotos)</td>
+                <td class="py-1 px-2 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (10 GB + egresos gratis)</td>
+                <td class="py-1 px-2 text-slate-600">$0.015 USD/GB adicional/mes</td>
               </tr>
               <tr>
-                <td class="py-1.5 px-2.5 font-semibold text-slate-900">Supabase (BD/Realtime)</td>
-                <td class="py-1.5 px-2.5 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (200 conex. simultáneas)</td>
-                <td class="py-1.5 px-2.5 text-slate-600">$25 USD/mes (Pro: 500 conex. + backups)</td>
+                <td class="py-1 px-2 font-semibold text-slate-900">Supabase (BD/Realtime)</td>
+                <td class="py-1 px-2 font-bold text-conalep bg-conalep-light/30">$0 USD/mes (200 conex. simultáneas)</td>
+                <td class="py-1 px-2 text-slate-600">$25 USD/mes (Pro: 500 conex. + backups)</td>
               </tr>
               <tr>
-                <td class="py-1.5 px-2.5 font-semibold text-slate-900">Dominio (.edu.mx o .com)</td>
-                <td class="py-1.5 px-2.5 font-bold text-conalep bg-conalep-light/30">$0 USD (subdominio .pages.dev)</td>
-                <td class="py-1.5 px-2.5 text-slate-600">~$12 USD/año (opcional)</td>
+                <td class="py-1 px-2 font-semibold text-slate-900">Dominio (.edu.mx o .com)</td>
+                <td class="py-1 px-2 font-bold text-conalep bg-conalep-light/30">$0 USD (subdominio .pages.dev)</td>
+                <td class="py-1 px-2 text-slate-600">~$12 USD/año (opcional)</td>
               </tr>
               <tr class="bg-slate-900 text-white font-display">
-                <td class="py-2 px-2.5 font-bold">TOTAL MENSUAL SOFTWARE</td>
-                <td class="py-2 px-2.5 font-extrabold text-emerald-400 bg-conalep-dark">$0.00 USD ($0.00 MXN)</td>
-                <td class="py-2 px-2.5 font-bold text-slate-200">$25.00-$30.00 USD/mes</td>
+                <td class="py-1.5 px-2 font-bold">TOTAL MENSUAL SOFTWARE</td>
+                <td class="py-1.5 px-2 font-extrabold text-emerald-400 bg-conalep-dark">$0.00 USD ($0.00 MXN)</td>
+                <td class="py-1.5 px-2 font-bold text-slate-200">$25.00-$30.00 USD/mes</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="hw-box mt-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-700 leading-snug">
+        <div class="hw-box mt-1.5 p-2 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-700 leading-snug">
           <strong>Costos Únicos de Hardware para el Taller (Opcional):</strong> Lector de código de barras láser/2D USB (~$250-$450 MXN pago único, conecta a PC del taller y lee credenciales en menos de 0.5 s) y etiquetas adhesivas / QR para herramientas (~$100 MXN por rollo).
         </div>
       </div>
 
-      <div class="roadmap-list flex flex-col gap-2 mt-3">
+      <div class="roadmap-list flex flex-col gap-1.5 mt-1.5">
         <h3 class="font-display font-bold text-base text-slate-900">Hoja de Ruta de Implementación Sugerida</h3>
-        <div class="road-card p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
+        <div class="road-card p-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
           <strong class="text-slate-900">1. Fase 1: Base de Datos, Almacenamiento R2 y Parser de Credencial (Semana 1):</strong> Crear proyecto en Supabase con las tablas definidas y configurar bucket público en Cloudflare R2 con las imágenes fijas de referencia. Programar el Cloudflare Worker que lee la URL de CONALEP (credencial.conalepmex.edu.mx) y valida la vigencia.
         </div>
-        <div class="road-card p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
+        <div class="road-card p-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
           <strong class="text-slate-900">2. Fase 2: Lógica de Reserva Atómica (Semana 2):</strong> Crear la función RPC (procedimiento almacenado en PostgreSQL) que garantiza que dos alumnos nunca puedan apartar el mismo artículo en el mismo milisegundo. Configurar el Cron de limpieza cada minuto en horario escolar.
         </div>
-        <div class="road-card p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
+        <div class="road-card p-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 leading-snug">
           <strong class="text-slate-900">3. Fase 3: Interfaz de Alumno y Encargado (Semanas 3 y 4):</strong> Vista móvil para alumnos (escaneo de credencial, selección de taller, ficha con fotografía fija de referencia y botón de apartado con temporizador). Vista de mostrador para encargados (gestión de catálogo, recepción de código de barras USB y entrega).
         </div>
-        <div class="road-card p-2.5 rounded-xl border border-conalep-border bg-conalep-light/40 text-sm text-slate-600 leading-snug">
+        <div class="road-card p-2 rounded-xl border border-conalep-border bg-conalep-light/40 text-sm text-slate-600 leading-snug">
           <strong class="text-conalep-dark">4. Fase 4: Prueba Piloto en un Taller (Semana 5):</strong> Lanzar el sistema en un solo taller (ej. Mecatrónica o Electrónica) durante dos semanas para ajustar tiempos y capacitar a los encargados antes de escalar a toda la escuela.
         </div>
       </div>
