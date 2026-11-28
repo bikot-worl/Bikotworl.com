@@ -32,7 +32,7 @@
   <style>
     @page {
       size: letter portrait;
-      margin: 0.3in;
+      margin: 0.28in;
     }
 
     * {
@@ -85,7 +85,7 @@
         margin: 0 !important;
         padding: 0 !important;
         font-size: 14pt !important;
-        line-height: 1.26 !important;
+        line-height: 1.24 !important;
       }
 
       #mobile-header,
@@ -105,33 +105,27 @@
 
       .letter-sheet {
         width: 100% !important;
-        min-height: auto !important;
+        min-height: 10.25in !important;
         height: auto !important;
         max-height: none !important;
         margin: 0 !important;
-        padding: 0.08in 0.12in !important;
+        padding: 0.1in 0.14in !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         overflow: visible !important;
-        display: block !important;
-        page-break-before: always !important;
-        break-before: page !important;
-        page-break-after: auto !important;
-        break-after: auto !important;
-      }
-
-      #portada {
-        page-break-before: auto !important;
-        break-before: auto !important;
-        min-height: 10.2in !important;
-        padding: 0 !important;
         display: flex !important;
         flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
       }
 
-      #indice {
-        min-height: 10.2in !important;
+      .letter-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
 
       h2, h3 {
@@ -159,7 +153,7 @@
       .letter-sheet th,
       .letter-sheet .body-14 {
         font-size: 14pt !important;
-        line-height: 1.26 !important;
+        line-height: 1.24 !important;
       }
 
       .letter-sheet .badge-label {
@@ -185,16 +179,10 @@
         page-break-inside: avoid !important;
       }
 
-      .card-item,
-      .var-card,
-      .desk-card,
-      .flow-card,
-      .auto-card,
-      .road-card,
-      .stack-why {
-        padding: 0.1in 0.14in !important;
+      #portada {
+        padding: 0 !important;
+        justify-content: flex-start !important;
       }
-
       #portada .portada-body {
         flex: 1;
         display: flex;
@@ -246,8 +234,26 @@
         line-height: 1.22 !important;
       }
 
+      #seccion-04 {
+        zoom: 0.78;
+      }
+      #seccion-05 {
+        zoom: 0.85;
+      }
+      #seccion-06 {
+        zoom: 0.76;
+      }
+      #seccion-07 {
+        zoom: 0.74;
+      }
+      #seccion-08-09 {
+        zoom: 0.73;
+      }
+
       #seccion-01 .sec-cards,
       #hipotesis .hip-vars,
+      #seccion-04 .roles-list,
+      #seccion-04 .desk-list,
       #seccion-05 .flows-wrap,
       #seccion-06 .auto-list,
       #seccion-08-09 .roadmap-list {
@@ -255,6 +261,17 @@
         flex-direction: column;
         gap: 0.09in !important;
         margin-top: 0.1in !important;
+      }
+
+      .card-item,
+      .var-card,
+      .role-card,
+      .desk-card,
+      .flow-card,
+      .auto-card,
+      .road-card,
+      .stack-why {
+        padding: 0.1in 0.14in !important;
       }
 
       table {
@@ -289,20 +306,32 @@
         line-height: 1.26 !important;
       }
 
+      #referencias {
+        zoom: 0.84;
+        min-height: 12.1in !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
       #referencias ul {
-        display: flex;
-        flex-direction: column;
-        gap: 0.09in !important;
-        margin-top: 0.1in !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.1in !important;
+        margin-top: 0.14in !important;
+        margin-bottom: 0.14in !important;
+      }
+      #referencias ul > li + li {
+        margin-top: 0 !important;
       }
       #referencias li {
         padding: 0.09in 0.14in !important;
         font-size: 14pt !important;
-        line-height: 1.26 !important;
+        line-height: 1.24 !important;
         word-break: break-word !important;
       }
       #referencias .ref-footer {
-        margin-top: 0.14in !important;
+        margin-top: auto !important;
+        padding-top: 0.12in !important;
         font-size: 14pt !important;
       }
     }
