@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bikot_Car: diagrama de conexión</title>
+  <title>Bikot_Car &amp; V-max: diagrama de conexión</title>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -124,6 +124,24 @@
 
     section {
       margin-top: 52px;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mode-btn {
+      padding: 10px 16px;
+      font-size: .95rem;
+    }
+
+    .mode-btn.act {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #140a00;
     }
 
     .header-bar {
@@ -413,6 +431,11 @@
       color: #3a1f00;
     }
 
+    button:disabled {
+      opacity: .38;
+      cursor: not-allowed;
+    }
+
     .stop {
       border-color: rgba(255, 90, 90, .6);
     }
@@ -655,18 +678,22 @@
       </div>
     </div>
   </header>
-  
+
   <main>
     <header>
-      <h1>Diagrama de conexión</h1>
-      <p class="lead">Cableado interactivo de un carrito Bluetooth con ESP32 y puente H L298N. Mantén pulsado un comando y mira qué cables y motores se activan.</p>
+      <h1 id="page-title">Diagrama de conexión</h1>
+      <p class="lead" id="page-lead">Cableado interactivo de un carrito Bluetooth con ESP32 y puente H L298N. Mantén pulsado un comando y mira qué cables y motores se activan.</p>
       <p class="lead">(El código puede ser modificado al gusto para corregir incongruencias o agregar funciones)</p>
+      <div class="mode-bar" role="group" aria-label="Seleccionar configuración de robot">
+        <button type="button" class="mode-btn act" data-profile="bikot">Bikot_Car · ESP32 + L298N (BT)</button>
+        <button type="button" class="mode-btn" data-profile="vmax">V-max · ESP32-C3 Mini + MX1508 (BLE)</button>
+      </div>
     </header>
 
     <section style="margin-top:28px">
       <div class="card">
         <div class="scroll">
-          <svg id="svg" viewBox="0 0 1080 650" role="img" aria-label="Diagrama de conexión de Bikot_Car">
+          <svg id="svg" viewBox="0 0 1080 650" role="img" aria-label="Diagrama de conexión">
             <defs>
               <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#dfe4ea"/>
@@ -677,29 +704,60 @@
                 <rect x="6" width="4" height="10" fill="#12151a"/>
               </pattern>
             </defs>
-            <rect x="40" y="20" width="170" height="410" rx="10" fill="#10161e" stroke="#2c3846" stroke-width="2"/>
-            <rect x="95" y="6" width="60" height="26" rx="3" fill="url(#mt)"/>
-            <rect x="56" y="50" width="84" height="118" rx="3" fill="url(#mt)"/>
-            <text x="98" y="112" text-anchor="middle" font-size="9" fill="#2a303a" font-family="JetBrains Mono,monospace">ESP-WROOM-32</text>
-            <path d="M60 405H80V360H92V405H104V360H116V405H128V360H136" fill="none" stroke="#b8923a" stroke-width="3"/>
-            <text class="t" transform="translate(80 252) rotate(-90)" text-anchor="middle">ESP32 DevKit V1</text>
-            <rect x="540" y="100" width="260" height="340" rx="8" fill="#b72a30" stroke="#7d171c" stroke-width="2"/>
-            <rect x="590" y="130" width="150" height="120" rx="4" fill="url(#fin)" stroke="#444c58"/>
-            <text x="665" y="300" text-anchor="middle" font-size="24" font-weight="700" fill="#fff0e0">L298N</text>
-            <text x="665" y="320" text-anchor="middle" font-size="11" fill="#ffd9c7">Puente H doble</text>
-            <rect x="788" y="140" width="24" height="60" rx="3" fill="#2b6cdf"/>
-            <rect x="788" y="250" width="24" height="60" rx="3" fill="#2b6cdf"/>
-            <rect x="596" y="428" width="130" height="26" rx="3" fill="#1f9d6b"/>
-            <g class="pl lw" text-anchor="middle">
-              <text x="620" y="418">12V</text>
-              <text x="660" y="418">GND</text>
-              <text x="700" y="418">5V</text>
+            <g id="mcu-bikot">
+              <rect x="40" y="20" width="170" height="410" rx="10" fill="#10161e" stroke="#2c3846" stroke-width="2"/>
+              <rect x="95" y="6" width="60" height="26" rx="3" fill="url(#mt)"/>
+              <rect x="56" y="50" width="84" height="118" rx="3" fill="url(#mt)"/>
+              <text x="98" y="112" text-anchor="middle" font-size="9" fill="#2a303a" font-family="JetBrains Mono,monospace">ESP-WROOM-32</text>
+              <path d="M60 405H80V360H92V405H104V360H116V405H128V360H136" fill="none" stroke="#b8923a" stroke-width="3"/>
+              <text class="t" transform="translate(80 252) rotate(-90)" text-anchor="middle">ESP32 DevKit V1</text>
             </g>
-            <g fill="#cfd8e3">
-              <circle cx="620" cy="441" r="6"/>
-              <circle cx="660" cy="441" r="6"/>
-              <circle cx="700" cy="441" r="6"/>
+            <g id="mcu-vmax" style="display:none">
+              <rect x="50" y="130" width="160" height="270" rx="10" fill="#10161e" stroke="#3dd6c6" stroke-width="2"/>
+              <rect x="95" y="114" width="66" height="24" rx="3" fill="url(#mt)"/>
+              <rect x="66" y="160" width="76" height="90" rx="3" fill="url(#mt)"/>
+              <text x="104" y="209" text-anchor="middle" font-size="8.5" fill="#2a303a" font-family="JetBrains Mono,monospace">ESP32-C3</text>
+              <text class="t" transform="translate(82 320) rotate(-90)" text-anchor="middle">ESP32-C3 Mini</text>
             </g>
+
+            <g id="drv-l298n">
+              <rect x="540" y="100" width="260" height="340" rx="8" fill="#b72a30" stroke="#7d171c" stroke-width="2"/>
+              <rect x="590" y="130" width="150" height="120" rx="4" fill="url(#fin)" stroke="#444c58"/>
+              <text x="665" y="300" text-anchor="middle" font-size="24" font-weight="700" fill="#fff0e0">L298N</text>
+              <text x="665" y="320" text-anchor="middle" font-size="11" fill="#ffd9c7">Puente H doble</text>
+              <rect x="788" y="140" width="24" height="60" rx="3" fill="#2b6cdf"/>
+              <rect x="788" y="250" width="24" height="60" rx="3" fill="#2b6cdf"/>
+              <rect x="596" y="428" width="130" height="26" rx="3" fill="#1f9d6b"/>
+              <g class="pl lw" text-anchor="middle">
+                <text x="620" y="418">12V</text>
+                <text x="660" y="418">GND</text>
+                <text x="700" y="418">5V</text>
+              </g>
+              <g fill="#cfd8e3">
+                <circle cx="620" cy="441" r="6"/>
+                <circle cx="660" cy="441" r="6"/>
+                <circle cx="700" cy="441" r="6"/>
+              </g>
+            </g>
+
+            <g id="drv-mx1508" style="display:none">
+              <rect x="550" y="140" width="250" height="250" rx="8" fill="#1b3a57" stroke="#3dd6c6" stroke-width="2"/>
+              <rect x="615" y="168" width="110" height="72" rx="4" fill="#101822" stroke="#537292"/>
+              <text x="670" y="209" text-anchor="middle" font-size="18" font-weight="700" fill="#e6f4ff">MX1508</text>
+              <text x="675" y="295" text-anchor="middle" font-size="20" font-weight="700" fill="#fff0e0">MX1508</text>
+              <text x="675" y="316" text-anchor="middle" font-size="11" fill="#b8d4ec">Puente H PWM dual</text>
+              <rect x="788" y="148" width="24" height="56" rx="3" fill="#2b6cdf"/>
+              <rect x="788" y="256" width="24" height="56" rx="3" fill="#2b6cdf"/>
+              <g class="pl lw" text-anchor="middle">
+                <text x="620" y="406">VM</text>
+                <text x="660" y="406">GND</text>
+              </g>
+              <g fill="#cfd8e3">
+                <circle cx="620" cy="390" r="6"/>
+                <circle cx="660" cy="390" r="6"/>
+              </g>
+            </g>
+
             <rect x="40" y="498" width="232" height="120" rx="10" fill="#171c24" stroke="#2c3846" stroke-width="2"/>
             <rect x="56" y="512" width="180" height="40" rx="20" fill="#1c8f63"/>
             <rect x="56" y="562" width="180" height="40" rx="20" fill="#1c8f63"/>
@@ -709,26 +767,28 @@
             </g>
             <circle cx="272" cy="530" r="6" fill="#ff3b30"/>
             <circle cx="272" cy="580" r="6" fill="#8b94a1"/>
-            <text class="t" x="40" y="640">Baterías 2×18650 en serie, 7,4 V</text>
+            <text class="t" x="40" y="640">Baterías 2×18650 (7,4 V – 8,4 V)</text>
             <g id="parts"></g>
-            <g id="buz">
-              <circle id="buzring" cx="400" cy="40" r="22" fill="none" stroke="#f72585" stroke-width="3"/>
-              <circle cx="400" cy="40" r="22" fill="#171b21" stroke="#3a4350" stroke-width="2"/>
-              <circle cx="400" cy="40" r="5" fill="#0c1117"/>
-              <text x="383" y="32" fill="#aab4c2" font-size="12">+</text>
+            <g id="acc-bikot">
+              <g id="buz">
+                <circle id="buzring" cx="400" cy="40" r="22" fill="none" stroke="#f72585" stroke-width="3"/>
+                <circle cx="400" cy="40" r="22" fill="#171b21" stroke="#3a4350" stroke-width="2"/>
+                <circle cx="400" cy="40" r="5" fill="#0c1117"/>
+                <text x="383" y="32" fill="#aab4c2" font-size="12">+</text>
+              </g>
+              <path d="M422 40H450M450 32V48M456 35V45M462 38V42" fill="none" stroke="#8b94a1" stroke-width="2"/>
+              <text class="t" x="480" y="44">Buzzer activo</text>
+              <rect x="270" y="92" width="50" height="16" rx="4" fill="#d8c8a0"/>
+              <g fill="#c0392b">
+                <rect x="280" y="92" width="4" height="16"/>
+                <rect x="290" y="92" width="4" height="16"/>
+              </g>
+              <rect x="300" y="92" width="4" height="16" fill="#7a3b00"/>
+              <text class="t" x="295" y="128" text-anchor="middle">220 Ω</text>
+              <circle id="led" cx="392" cy="100" r="15" fill="#4a3f10" stroke="#6b5d1a" stroke-width="2"/>
+              <path d="M407 100H438M438 92V108M444 95V105M450 98V102" fill="none" stroke="#8b94a1" stroke-width="2"/>
+              <text class="t" x="480" y="104">LED con resistencia</text>
             </g>
-            <path d="M422 40H450M450 32V48M456 35V45M462 38V42" fill="none" stroke="#8b94a1" stroke-width="2"/>
-            <text class="t" x="480" y="44">Buzzer activo</text>
-            <rect x="270" y="92" width="50" height="16" rx="4" fill="#d8c8a0"/>
-            <g fill="#c0392b">
-              <rect x="280" y="92" width="4" height="16"/>
-              <rect x="290" y="92" width="4" height="16"/>
-            </g>
-            <rect x="300" y="92" width="4" height="16" fill="#7a3b00"/>
-            <text class="t" x="295" y="128" text-anchor="middle">220 Ω</text>
-            <circle id="led" cx="392" cy="100" r="15" fill="#4a3f10" stroke="#6b5d1a" stroke-width="2"/>
-            <path d="M407 100H438M438 92V108M444 95V105M450 98V102" fill="none" stroke="#8b94a1" stroke-width="2"/>
-            <text class="t" x="480" y="104">LED con resistencia</text>
             <g id="wires"></g>
           </svg>
         </div>
@@ -752,14 +812,14 @@
           <div>
             <h3>Velocidad (PWM de 255)</h3>
             <div class="seg">
-              <button data-c="1" data-v="65">1<small>65</small></button>
-              <button data-c="2" data-v="130">2<small>130</small></button>
-              <button data-c="3" data-v="195">3<small>195</small></button>
+              <button data-c="1" data-v="110">1<small>110</small></button>
+              <button data-c="2" data-v="160">2<small>160</small></button>
+              <button data-c="3" data-v="210">3<small>210</small></button>
               <button data-c="4" data-v="255">4<small>255</small></button>
             </div>
           </div>
           <div class="row">
-            <button data-c="Y">Claxon<small>Y, dura 200 ms</small></button>
+            <button id="horn">Claxon<small>Y suena, y apaga</small></button>
             <button id="lights">Luces<small>U enciende, u apaga</small></button>
           </div>
         </div>
@@ -772,20 +832,7 @@
 
     <section>
       <h2>¿Para qué sirve este proyecto?</h2>
-      <div class="g3">
-        <div class="card">
-          <h3>Un carrito en tu bolsillo</h3>
-          <p>El ESP32 se anuncia como «Bikot_Car» por Bluetooth Classic. Desde el teléfono envías una letra por comando: F, B, L y R para moverte, H, G, I y J para las diagonales, S para frenar, Y para el claxon y U o u para las luces.</p>
-        </div>
-        <div class="card">
-          <h3>Velocidad con PWM</h3>
-          <p>ENA y ENB reciben una señal PWM de 30 kHz y 8 bits. Los botones 1 a 4 fijan 65, 130, 195 y 255 de 255, que equivalen a un ciclo de trabajo de 25 %, 51 %, 76 % y 100 %.</p>
-        </div>
-        <div class="card">
-          <h3>Seguridad al desconectar</h3>
-          <p>Si el teléfono pierde la conexión, el ESP32 espera <b>disconnectTimeout</b> (3 s), detiene los motores y se reinicia. Así el carrito no se escapa y vuelve a quedar visible para emparejarse.</p>
-        </div>
-      </div>
+      <div class="g3" id="info-cards"></div>
     </section>
 
     <section>
@@ -796,20 +843,10 @@
             <thead>
               <tr><th>Paso</th><th>Conexión</th><th>Por qué</th></tr>
             </thead>
-            <tbody>
-              <tr><td>1</td><td>Batería + a 12V</td><td>Alimenta los motores y el regulador del L298N. Con 2×18650 llegan unos 6 V a los motores.</td></tr>
-              <tr><td>2</td><td>Batería − a GND</td><td>Cierra el circuito de potencia en el borne GND del L298N.</td></tr>
-              <tr><td>3</td><td>GND ESP32 a GND L298N</td><td>GND común: da a las señales de 3,3 V la misma referencia de 0 V que usa el L298N.</td></tr>
-              <tr><td>4</td><td>5V L298N a VIN ESP32</td><td>Alimenta el ESP32 desde las baterías. Evita tener el cable USB conectado al mismo tiempo.</td></tr>
-              <tr><td>5</td><td>GPIO 13 a ENA, GPIO 25 a ENB</td><td>Velocidad por PWM. Retira los jumpers de ENA y ENB, o el PWM no tendrá efecto.</td></tr>
-              <tr><td>6</td><td>GPIO 12 a IN1, 14 a IN2, 27 a IN3, 26 a IN4</td><td>Dirección: IN1 e IN2 mandan al motor A, IN3 e IN4 al motor B.</td></tr>
-              <tr><td>7</td><td>OUT1 y OUT2 al motor A, OUT3 y OUT4 al motor B</td><td>Si una rueda gira al revés, intercambia los dos cables de ese motor.</td></tr>
-              <tr><td>8</td><td>GPIO 23 al buzzer +</td><td>El claxon se activa con nivel alto durante 200 ms. El buzzer − va a GND.</td></tr>
-              <tr><td>9</td><td>GPIO 22 a resistencia, luego LED +</td><td>La resistencia de 220 Ω protege el LED. El cátodo va a GND.</td></tr>
-            </tbody>
+            <tbody id="guide-body"></tbody>
           </table>
         </div>
-        <div class="note"><b>Por qué el GND debe ser común.</b> Una señal digital solo significa algo respecto a un punto de referencia. Si la batería, el L298N y el ESP32 no comparten GND, los pines IN leen valores erráticos: los motores tiemblan, se ponen en marcha solos o no responden.</div>
+        <div class="note" id="gnd-note"><b>Por qué el GND debe ser común.</b> Una señal digital solo significa algo respecto a un punto de referencia. Si la batería, el puente H y el microcontrolador no comparten GND, los pines IN leen valores erráticos: los motores tiemblan, se ponen en marcha solos o no responden.</div>
       </div>
     </section>
 
@@ -823,11 +860,11 @@
     </section>
 
     <section>
-      <h2>Código del ESP32</h2>
-      <p style="color:var(--mu)">Usa el núcleo ESP32 3.x de Arduino, porque el código llama a <b>ledcAttach</b>.</p>
+      <h2 id="code-heading">Código del ESP32</h2>
+      <p id="code-note" style="color:var(--mu)">Usa el núcleo ESP32 3.x de Arduino, porque el código llama a <b>ledcAttach</b>.</p>
       <div class="card ed">
         <div class="edh">
-          <span>Bikot_Car.ino</span>
+          <span id="code-filename">Bikot_Car.ino</span>
           <button id="copy">Copiar código</button>
         </div>
         <pre><code id="code"></code></pre>
@@ -835,7 +872,7 @@
     </section>
   </main>
 
-  <script type="text/plain" id="src">
+  <script type="text/plain" id="src-bikot">
 #include "BluetoothSerial.h"
 
 #if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)
@@ -863,10 +900,6 @@ unsigned long disconnectionTime = 0;
 bool wasConnected = false;
 const unsigned long disconnectTimeout = 3000;
 
-unsigned long hornStartTime = 0;
-const unsigned long hornDuration = 200;
-bool hornActive = false;
-
 void SetSpeed(int val);
 void MoveForward();
 void MoveBackward();
@@ -877,6 +910,7 @@ void MoveForwardRight();
 void MoveBackwardLeft();
 void MoveBackwardRight();
 void StopMotors();
+void StopBuzzer();
 
 void setup() {
     Serial.begin(115200);
@@ -894,6 +928,7 @@ void setup() {
 
     SetSpeed(valSpeed);
     StopMotors();
+    StopBuzzer();
 }
 
 void loop() {
@@ -905,18 +940,14 @@ void loop() {
     } else if (wasConnected) {
         if (millis() - disconnectionTime > disconnectTimeout) {
             StopMotors();
+            StopBuzzer();
             ESP.restart();
         }
     }
 
-    if (hornActive && (millis() - hornStartTime >= hornDuration)) {
-        digitalWrite(buzPin, LOW);
-        hornActive = false;
-    }
-
     while (SerialBT.available()) {
         char command = SerialBT.read();
-        
+
         if (command == '\n' || command == '\r') continue;
 
         switch(command) {
@@ -961,13 +992,16 @@ void loop() {
                 break;
 
             case 'S':
+            case 's':
                 StopMotors();
                 break;
 
             case 'Y':
                 digitalWrite(buzPin, HIGH);
-                hornStartTime = millis();
-                hornActive = true;
+                break;
+
+            case 'y':
+                StopBuzzer();
                 break;
 
             case 'U':
@@ -980,9 +1014,9 @@ void loop() {
                 digitalWrite(ledPin, LOW);
                 break;
 
-            case '1': SetSpeed(65); break;
-            case '2': SetSpeed(130); break;
-            case '3': SetSpeed(195); break;
+            case '1': SetSpeed(110); break;
+            case '2': SetSpeed(160); break;
+            case '3': SetSpeed(210); break;
             case '4': SetSpeed(255); break;
         }
     }
@@ -1066,67 +1100,489 @@ void StopMotors() {
     ledcWrite(ENA, 0);
     ledcWrite(ENB, 0);
 }
+
+void StopBuzzer() {
+    digitalWrite(buzPin, LOW);
+}
+  </script>
+
+  <script type="text/plain" id="src-vmax">
+#include <Arduino.h>
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+
+#define SERVICE_UUID "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
+#define CHARACTERISTIC_UUID_RX "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
+#define CHARACTERISTIC_UUID_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
+
+const char *DEVICE_NAME = "V-max";
+
+const int IN1 = 2;
+const int IN2 = 3;
+const int IN3 = 4;
+const int IN4 = 5;
+
+const int freq = 20000;
+const int resolution = 8;
+const unsigned long commandTimeout = 400;
+
+int valSpeed = 255;
+char currentCmd = 'S';
+bool moving = false;
+bool wasConnected = false;
+unsigned long lastRx = 0;
+
+volatile uint8_t rxBuf[128];
+volatile uint8_t rxHead = 0;
+volatile uint8_t rxTail = 0;
+volatile bool isConnected = false;
+
+BLEAdvertising *pAdvertising = nullptr;
+
+void pwmBegin();
+void pwmWritePin(int idx, int val);
+void ApplyMotorOutputs(int m1a, int m1b, int m2a, int m2b);
+void applyMotion();
+void startMotion(char cmd);
+void SetSpeed(int val);
+void handleCommand(char command);
+void MoveForward();
+void MoveBackward();
+void TurnRight();
+void TurnLeft();
+void MoveForwardLeft();
+void MoveForwardRight();
+void MoveBackwardLeft();
+void MoveBackwardRight();
+void StopMotors();
+
+class ServerCallbacks : public BLEServerCallbacks {
+    void onConnect(BLEServer *pServer) override {
+        isConnected = true;
+    }
+
+    void onDisconnect(BLEServer *pServer) override {
+        isConnected = false;
+        rxTail = rxHead;
+        if (pAdvertising != nullptr) {
+            pAdvertising->start();
+        }
+    }
+};
+
+class RxCallbacks : public BLECharacteristicCallbacks {
+    void onWrite(BLECharacteristic *pCharacteristic) override {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+        String v = pCharacteristic->getValue();
+        size_t len = v.length();
+        const uint8_t *data = reinterpret_cast<const uint8_t *>(v.c_str());
+#else
+        std::string v = pCharacteristic->getValue();
+        size_t len = v.length();
+        const uint8_t *data = reinterpret_cast<const uint8_t *>(v.data());
+#endif
+        for (size_t i = 0; i < len; i++) {
+            uint8_t next = (rxHead + 1) & 127;
+            if (next != rxTail) {
+                rxBuf[rxHead] = data[i];
+                rxHead = next;
+            }
+        }
+    }
+};
+
+void setup() {
+    pwmBegin();
+    StopMotors();
+
+    BLEDevice::init(DEVICE_NAME);
+    BLEDevice::setPower(ESP_PWR_LVL_P3);
+
+    BLEServer *pServer = BLEDevice::createServer();
+    pServer->setCallbacks(new ServerCallbacks());
+
+    BLEService *pService = pServer->createService(SERVICE_UUID);
+    BLECharacteristic *pTxCharacteristic = pService->createCharacteristic(
+        CHARACTERISTIC_UUID_TX,
+        BLECharacteristic::PROPERTY_NOTIFY
+    );
+    pTxCharacteristic->addDescriptor(new BLE2902());
+
+    BLECharacteristic *pRxCharacteristic = pService->createCharacteristic(
+        CHARACTERISTIC_UUID_RX,
+        BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR
+    );
+    pRxCharacteristic->setCallbacks(new RxCallbacks());
+
+    pService->start();
+    pAdvertising = BLEDevice::getAdvertising();
+    pAdvertising->addServiceUUID(SERVICE_UUID);
+    pAdvertising->setScanResponse(true);
+    pAdvertising->start();
+}
+
+void loop() {
+    if (isConnected) {
+        wasConnected = true;
+    } else if (wasConnected) {
+        wasConnected = false;
+        StopMotors();
+    }
+
+    while (rxHead != rxTail) {
+        char command = (char)rxBuf[rxTail];
+        rxTail = (rxTail + 1) & 127;
+        lastRx = millis();
+        handleCommand(command);
+    }
+
+    if (moving && millis() - lastRx > commandTimeout) {
+        StopMotors();
+    }
+
+    delay(2);
+}
+
+void handleCommand(char command) {
+    switch (command) {
+        case 'F':
+        case 'B':
+        case 'R':
+        case 'L':
+        case 'G':
+        case 'H':
+        case 'I':
+        case 'J':
+            startMotion(command);
+            break;
+
+        case 'S':
+        case 's':
+            StopMotors();
+            break;
+
+        case '1': SetSpeed(110); break;
+        case '2': SetSpeed(160); break;
+        case '3': SetSpeed(210); break;
+        case '4': SetSpeed(255); break;
+    }
+}
+
+void pwmBegin() {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcAttach(IN1, freq, resolution);
+    ledcAttach(IN2, freq, resolution);
+    ledcAttach(IN3, freq, resolution);
+    ledcAttach(IN4, freq, resolution);
+#else
+    const int pins[4] = {IN1, IN2, IN3, IN4};
+    for (int i = 0; i < 4; i++) {
+        ledcSetup(i, freq, resolution);
+        ledcAttachPin(pins[i], i);
+    }
+#endif
+}
+
+void pwmWritePin(int idx, int val) {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+    const int pins[4] = {IN1, IN2, IN3, IN4};
+    ledcWrite(pins[idx], val);
+#else
+    ledcWrite(idx, val);
+#endif
+}
+
+void ApplyMotorOutputs(int m1a, int m1b, int m2a, int m2b) {
+    pwmWritePin(0, m1a);
+    pwmWritePin(1, m1b);
+    pwmWritePin(2, m2a);
+    pwmWritePin(3, m2b);
+}
+
+void startMotion(char cmd) {
+    currentCmd = cmd;
+    moving = true;
+    applyMotion();
+}
+
+void applyMotion() {
+    switch (currentCmd) {
+        case 'F': MoveForward(); break;
+        case 'B': MoveBackward(); break;
+        case 'R': TurnRight(); break;
+        case 'L': TurnLeft(); break;
+        case 'G': MoveForwardLeft(); break;
+        case 'H': MoveForwardRight(); break;
+        case 'I': MoveBackwardLeft(); break;
+        case 'J': MoveBackwardRight(); break;
+        default: StopMotors(); break;
+    }
+}
+
+void SetSpeed(int val) {
+    valSpeed = val;
+    if (moving) applyMotion();
+}
+
+void MoveForward() {
+    ApplyMotorOutputs(valSpeed, 0, valSpeed, 0);
+}
+
+void MoveBackward() {
+    ApplyMotorOutputs(0, valSpeed, 0, valSpeed);
+}
+
+void TurnRight() {
+    ApplyMotorOutputs(valSpeed, 0, 0, valSpeed);
+}
+
+void TurnLeft() {
+    ApplyMotorOutputs(0, valSpeed, valSpeed, 0);
+}
+
+void MoveForwardLeft() {
+    ApplyMotorOutputs(0, 0, valSpeed, 0);
+}
+
+void MoveForwardRight() {
+    ApplyMotorOutputs(valSpeed, 0, 0, 0);
+}
+
+void MoveBackwardLeft() {
+    ApplyMotorOutputs(0, 0, 0, valSpeed);
+}
+
+void MoveBackwardRight() {
+    ApplyMotorOutputs(0, valSpeed, 0, 0);
+}
+
+void StopMotors() {
+    moving = false;
+    currentCmd = 'S';
+    ApplyMotorOutputs(0, 0, 0, 0);
+}
   </script>
 
   <script>
     const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+    let profile = 'bikot';
     const S = { ena: 0, in1: 0, in2: 0, in3: 0, in4: 0, enb: 0, buz: 0, led: 0, val: 255, last: 'ninguno' };
-    let hornT;
+    let watchdogT = null;
+
+    const PROFILES = {
+      bikot: {
+        title: 'Diagrama de conexión',
+        lead: 'Cableado interactivo de Bikot_Car con ESP32 y puente H L298N por Bluetooth Classic. Mantén pulsado un comando y mira qué cables y motores se activan.',
+        codeHeading: 'Código del ESP32 (Bikot_Car)',
+        codeNote: 'Usa el núcleo ESP32 3.x de Arduino, porque el código llama a <b>ledcAttach</b>.',
+        filename: 'Bikot_Car.ino',
+        srcId: 'src-bikot',
+        statusInit: 'Cliente Bluetooth Classic conectado a Bikot_Car.',
+        hasAccessories: true,
+        hasSpeedPins: true,
+        hasWatchdog: false,
+        pinsLeft: [['GPIO23', 60], ['GPIO22', 100], ['GPIO13', 150], ['GPIO12', 180], ['GPIO14', 210], ['GPIO27', 240], ['GPIO26', 270], ['GPIO25', 300], ['GND', 350], ['VIN', 380]],
+        pinsDrv: [['ENA', 180], ['IN1', 210], ['IN2', 240], ['IN3', 270], ['IN4', 300], ['ENB', 330]],
+        pinsOut: [['OUT1', 155], ['OUT2', 185], ['OUT3', 265], ['OUT4', 295]],
+        info: [
+          ['Un carrito en tu bolsillo', 'El ESP32 se anuncia como «Bikot_Car» por Bluetooth Classic. Desde el teléfono envías una letra por comando: F, B, L y R para moverte, H, G, I y J para las diagonales, S o s para frenar, Y o y para el claxon y U/W o u/w para las luces.'],
+          ['Velocidad con PWM', 'ENA y ENB reciben una señal PWM de 30 kHz y 8 bits. Los botones 1 a 4 fijan 110, 160, 210 y 255 de 255, que equivalen a un ciclo de trabajo de 43 %, 63 %, 82 % y 100 %.'],
+          ['Seguridad al desconectar', 'Si el teléfono pierde la conexión, el ESP32 espera <b>disconnectTimeout</b> (3 s), detiene los motores, apaga el buzzer y se reinicia para volver a quedar visible.']
+        ],
+        guide: [
+          ['1', 'Batería + a 12V', 'Alimenta los motores y el regulador del L298N.'],
+          ['2', 'Batería − a GND', 'Cierra el circuito de potencia en el borne GND del L298N.'],
+          ['3', 'GND ESP32 a GND L298N', 'GND común: da a las señales de 3,3 V la misma referencia de 0 V que usa el L298N.'],
+          ['4', '5V L298N a VIN ESP32', 'Alimenta el ESP32 desde las baterías. Evita tener el cable USB conectado al mismo tiempo.'],
+          ['5', 'GPIO 13 a ENA, GPIO 25 a ENB', 'Velocidad por PWM. Retira los jumpers de ENA y ENB, o el PWM no tendrá efecto.'],
+          ['6', 'GPIO 12 a IN1, 14 a IN2, 27 a IN3, 26 a IN4', 'Dirección: IN1 e IN2 mandan al motor A, IN3 e IN4 al motor B.'],
+          ['7', 'OUT1 y OUT2 al motor A, OUT3 y OUT4 al motor B', 'Si una rueda gira al revés, intercambia los dos cables de ese motor.'],
+          ['8', 'GPIO 23 al buzzer +', 'El claxon se activa en tiempo real con Y y se apaga con y. El buzzer − va a GND.'],
+          ['9', 'GPIO 22 a resistencia, luego LED +', 'La resistencia de 220 Ω protege el LED. El cátodo va a GND.']
+        ],
+        materials: [
+          ['ESP32 DevKit V1', 'Placa con Bluetooth Classic'],
+          ['Módulo L298N', 'Puente H doble con disipador'],
+          ['2 motorreductores', 'Con sus ruedas'],
+          ['Chasis de 2 ruedas', 'Con rueda loca'],
+          ['2 baterías 18650', 'Cargadas y en serie'],
+          ['Porta pilas 2×18650', 'Con cables de alimentación'],
+          ['Buzzer activo', 'Suena al recibir tensión'],
+          ['LED', 'Indicador luminoso'],
+          ['Resistencia de 220 a 330 Ω', 'Limita la corriente del LED'],
+          ['Cables Dupont', 'Hembra-hembra y macho-hembra'],
+          ['Cable USB', 'Para cargar el código en el ESP32']
+        ]
+      },
+      vmax: {
+        title: 'Diagrama V-max (ESP32-C3 Mini + MX1508)',
+        lead: 'Cableado interactivo de V-max con ESP32-C3 Mini y puente H MX1508 por BLE (UART 6E400001). PWM directo en GPIO 2, 3, 4 y 5 a 20 kHz.',
+        codeHeading: 'Código del ESP32-C3 Mini (V-max)',
+        codeNote: 'Compatible con núcleos ESP32 2.x y 3.x de Arduino; aplica timeout de movimiento de <b>400 ms</b> si dejan de llegar comandos.',
+        filename: 'V-max.ino',
+        srcId: 'src-vmax',
+        statusInit: 'BLE listo como «V-max» (PWM 20 kHz, timeout 400 ms).',
+        hasAccessories: false,
+        hasSpeedPins: false,
+        hasWatchdog: true,
+        pinsLeft: [['GPIO2', 170], ['GPIO3', 200], ['GPIO4', 230], ['GPIO5', 260], ['GND', 340], ['5V / VIN', 370]],
+        pinsDrv: [['IN1', 170], ['IN2', 200], ['IN3', 230], ['IN4', 260]],
+        pinsOut: [['OUT1', 176], ['OUT2', 204], ['OUT3', 284], ['OUT4', 312]],
+        info: [
+          ['Control por BLE (V-max)', 'El ESP32-C3 Mini se anuncia como «V-max» usando el servicio UART BLE. Recibe F, B, L, R para direcciones básicas, H, G, I, J para diagonales y S o s para detener.'],
+          ['PWM directo en MX1508', 'A diferencia del L298N con ENA/ENB, el MX1508 recibe PWM directo a 20 kHz en IN1–IN4 (GPIO 2–5). Los niveles 1 a 4 fijan 110, 160, 210 y 255.'],
+          ['Watchdog de 400 ms', 'Si la app deja de enviar comandos de movimiento durante más de <b>commandTimeout</b> (400 ms), el firmware detiene los motores automáticamente por seguridad.']
+        ],
+        guide: [
+          ['1', 'Batería + a VM del MX1508', 'Alimenta los motores desde el paquete de baterías (respeta el voltaje máximo del MX1508).'],
+          ['2', 'Batería − a GND del MX1508', 'Cierra el circuito de potencia de los motores.'],
+          ['3', 'GND ESP32-C3 a GND MX1508', 'GND común indispensable para que las señales PWM de 3,3 V sean estables.'],
+          ['4', 'Regulador 5V a 5V / VIN del ESP32-C3', 'Alimenta el ESP32-C3 Mini de forma regulada y segura.'],
+          ['5', 'GPIO 2 a IN1, GPIO 3 a IN2', 'Control PWM del motor 1 (adelante/atrás/freno en MX1508).'],
+          ['6', 'GPIO 4 a IN3, GPIO 5 a IN4', 'Control PWM del motor 2 (adelante/atrás/freno en MX1508).'],
+          ['7', 'OUT1/OUT2 al motor 1, OUT3/OUT4 al motor 2', 'Si un motor gira invertido, intercambia sus dos cables en la salida del MX1508.']
+        ],
+        materials: [
+          ['ESP32-C3 Mini', 'Microcontrolador RISC-V con BLE'],
+          ['Módulo MX1508', 'Puente H compacto para PWM directo'],
+          ['Motores (p. ej. 1000 RPM)', '2 motores DC para tracción'],
+          ['Chasis del robot', 'Estructura y ruedas'],
+          ['Baterías 18650', 'Pack de baterías para motores'],
+          ['Regulador 5V', 'Para alimentar el ESP32-C3 Mini'],
+          ['Cables y conectores', 'Cableado y tierra común']
+        ]
+      }
+    };
 
     let h = '';
-    [['GPIO23', 60], ['GPIO22', 100], ['GPIO13', 150], ['GPIO12', 180], ['GPIO14', 210], ['GPIO27', 240], ['GPIO26', 270], ['GPIO25', 300], ['GND', 350], ['VIN', 380]].forEach(([n, y]) => h += `<circle cx="210" cy="${y}" r="5" fill="#d9b44a"/><text class="pl" x="198" y="${y+4}" text-anchor="end">${n}</text>`);
-    [['ENA', 180], ['IN1', 210], ['IN2', 240], ['IN3', 270], ['IN4', 300], ['ENB', 330]].forEach(([n, y]) => h += `<circle cx="540" cy="${y}" r="5" fill="#d9b44a"/><text class="pl lw" x="552" y="${y+4}">${n}</text>`);
-    [['OUT1', 155], ['OUT2', 185], ['OUT3', 265], ['OUT4', 295]].forEach(([n, y]) => h += `<text class="pl lw" x="782" y="${y+4}" text-anchor="end">${n}</text><circle cx="800" cy="${y}" r="5" fill="#cfd8e3"/>`);
     [['A', 155, 118], ['B', 299, 262]].forEach(([m, cy, by]) => h += `<text class="t" x="902" y="${by-8}" text-anchor="middle">Motor ${m}</text><rect x="860" y="${by}" width="84" height="74" rx="6" fill="#f1c40f"/><rect x="868" y="${by+10}" width="40" height="54" rx="4" fill="#d9a900"/><circle cx="926" cy="${by+22}" r="5" fill="#8a6d00"/><circle cx="926" cy="${by+52}" r="5" fill="#8a6d00"/><circle cx="860" cy="${by+20}" r="4" fill="#d9b44a"/><circle cx="860" cy="${by+54}" r="4" fill="#d9b44a"/><rect x="944" y="${cy-3}" width="56" height="6" fill="#aab4c2"/><g class="wheel" id="w${m}" style="transform-origin:1000px ${cy}px"><circle cx="1000" cy="${cy}" r="38" fill="#171b21" stroke="#3a4350" stroke-width="3"/><circle cx="1000" cy="${cy}" r="27" fill="none" stroke="#2c3440" stroke-width="7" stroke-dasharray="7 6"/><path d="M1000 ${cy-26}V${cy+26}M974 ${cy}H1026" stroke="#cfd8e3" stroke-width="4"/><circle cx="1000" cy="${cy-30}" r="4" fill="#EA7900"/><circle cx="1000" cy="${cy}" r="7" fill="#cfd8e3"/></g>`);
     $('parts').innerHTML = h;
 
-    const drv = m => m == 'A' ? S.ena > 0 && S.in1 != S.in2 : S.enb > 0 && S.in3 != S.in4, on = () => true, W = [];
-    [['ena', 'GPIO 13', 'ENA', '#ffb703', 'PWM de velocidad del motor A'], ['in1', 'GPIO 12', 'IN1', '#3dd6c6', 'Dirección del motor A, junto con IN2'], ['in2', 'GPIO 14', 'IN2', '#6aa7ff', 'Dirección del motor A, junto con IN1'], ['in3', 'GPIO 27', 'IN3', '#c77dff', 'Dirección del motor B, junto con IN4'], ['in4', 'GPIO 26', 'IN4', '#ff6b9a', 'Dirección del motor B, junto con IN3'], ['enb', 'GPIO 25', 'ENB', '#9be564', 'PWM de velocidad del motor B']].forEach(([k, a, b, c, t], i) => W.push([`M210 ${150+i*30}C380 ${150+i*30} 370 ${180+i*30} 540 ${180+i*30}`, a, b, c, t, () => S[k] > 0]));
-    W.push(['M210 60C280 60 300 40 376 40', 'GPIO 23', 'Buzzer +', '#f72585', 'Claxon: nivel alto durante 200 ms', () => S.buz]);
-    W.push(['M210 100H270', 'GPIO 22', 'Resistencia 220 Ω', '#ffe066', 'Señal del LED, con la resistencia en serie', () => S.led]);
-    W.push(['M320 100H377', 'Resistencia 220 Ω', 'LED (ánodo)', '#ffe066', 'Corriente limitada hacia el LED', () => S.led]);
-    W.push(['M272 530C450 530 620 570 620 452', 'Batería +', '12V del L298N', '#ff3b30', 'Alimentación de los motores (unos 7,4 V)', on]);
-    W.push(['M272 580C520 620 660 600 660 452', 'Batería −', 'GND del L298N', '#aab4c2', 'Retorno de la batería', on]);
-    W.push(['M210 350C330 430 660 520 660 452', 'GND del ESP32', 'GND del L298N', '#e9eef5', 'GND común: referencia compartida de 0 V', on]);
-    W.push(['M210 380C360 480 700 540 700 452', '5V del L298N', 'VIN del ESP32', '#ff9a76', 'Alimenta el ESP32 desde las baterías', on]);
-    W.push(['M806 155C830 155 835 138 860 138', 'OUT1', 'Motor A', '#ffd166', 'Salida de potencia al motor A', () => drv('A')]);
-    W.push(['M806 185C830 185 835 172 860 172', 'OUT2', 'Motor A', '#f4a261', 'Salida de potencia al motor A', () => drv('A')]);
-    W.push(['M806 265C830 265 835 282 860 282', 'OUT3', 'Motor B', '#06d6a0', 'Salida de potencia al motor B', () => drv('B')]);
-    W.push(['M806 295C830 295 835 316 860 316', 'OUT4', 'Motor B', '#4cc9f0', 'Salida de potencia al motor B', () => drv('B')]);
+    let wr = [];
+    const svg = $('svg');
 
-    const svg = $('svg'), wr = W.map(([d, a, b, c, t, f]) => {
-      const e = document.createElementNS(NS, 'g');
-      e.setAttribute('class', 'wire');
-      e.setAttribute('tabindex', '0');
-      e.style.color = c;
-      e.innerHTML = `<path class="hit" d="${d}"/><path class="vis" d="${d}" stroke="${c}"/>`;
-      const hl = v => {
-        e.classList.toggle('hl', v);
-        svg.classList.toggle('dim', v);
-        if (v) $('tip').textContent = `${a} a ${b}: ${t}.`;
-      };
-      e.onmouseenter = e.onfocus = () => hl(true);
-      e.onmouseleave = e.onblur = () => hl(false);
-      e.addEventListener('pointerdown', () => hl(true));
-      $('wires').appendChild(e);
-      return [e, f];
-    });
+    function buildWires() {
+      $('wires').innerHTML = '';
+      const p = PROFILES[profile];
+      const on = () => true, W = [];
+
+      if (profile === 'bikot') {
+        [['ena', 'GPIO 13', 'ENA', '#ffb703', 'PWM de velocidad del motor A'],
+         ['in1', 'GPIO 12', 'IN1', '#3dd6c6', 'Dirección del motor A, junto con IN2'],
+         ['in2', 'GPIO 14', 'IN2', '#6aa7ff', 'Dirección del motor A, junto con IN1'],
+         ['in3', 'GPIO 27', 'IN3', '#c77dff', 'Dirección del motor B, junto con IN4'],
+         ['in4', 'GPIO 26', 'IN4', '#ff6b9a', 'Dirección del motor B, junto con IN3'],
+         ['enb', 'GPIO 25', 'ENB', '#9be564', 'PWM de velocidad del motor B']].forEach(([k, a, b, c, t], i) => {
+          W.push([`M210 ${150+i*30}C380 ${150+i*30} 370 ${180+i*30} 540 ${180+i*30}`, a, b, c, t, () => S[k] > 0]);
+        });
+        W.push(['M210 60C280 60 300 40 376 40', 'GPIO 23', 'Buzzer +', '#f72585', 'Claxon: activo con Y, apagado con y', () => S.buz]);
+        W.push(['M210 100H270', 'GPIO 22', 'Resistencia 220 Ω', '#ffe066', 'Señal del LED, con la resistencia en serie', () => S.led]);
+        W.push(['M320 100H377', 'Resistencia 220 Ω', 'LED (ánodo)', '#ffe066', 'Corriente limitada hacia el LED', () => S.led]);
+        W.push(['M272 530C450 530 620 570 620 452', 'Batería +', '12V del L298N', '#ff3b30', 'Alimentación de los motores', on]);
+        W.push(['M272 580C520 620 660 600 660 452', 'Batería −', 'GND del L298N', '#aab4c2', 'Retorno de la batería', on]);
+        W.push(['M210 350C330 430 660 520 660 452', 'GND del ESP32', 'GND del L298N', '#e9eef5', 'GND común: referencia compartida de 0 V', on]);
+        W.push(['M210 380C360 480 700 540 700 452', '5V del L298N', 'VIN del ESP32', '#ff9a76', 'Alimenta el ESP32 desde las baterías', on]);
+      } else {
+        [['in1', 'GPIO2', 'IN1', '#3dd6c6', 'PWM IN1 del MX1508 (Motor A)'],
+         ['in2', 'GPIO3', 'IN2', '#6aa7ff', 'PWM IN2 del MX1508 (Motor A)'],
+         ['in3', 'GPIO4', 'IN3', '#c77dff', 'PWM IN3 del MX1508 (Motor B)'],
+         ['in4', 'GPIO5', 'IN4', '#ff6b9a', 'PWM IN4 del MX1508 (Motor B)']].forEach(([k, a, b, c, t], i) => {
+          W.push([`M210 ${170+i*30}C380 ${170+i*30} 380 ${170+i*30} 550 ${170+i*30}`, a, b, c, t, () => S[k] > 0]);
+        });
+        W.push(['M272 530C440 530 620 480 620 396', 'Batería +', 'VM del MX1508', '#ff3b30', 'Alimentación de potencia del MX1508', on]);
+        W.push(['M272 580C510 560 660 490 660 396', 'Batería −', 'GND del MX1508', '#aab4c2', 'Retorno de potencia de la batería', on]);
+        W.push(['M210 340C390 420 660 450 660 396', 'GND ESP32-C3', 'GND MX1508', '#e9eef5', 'GND común entre ESP32-C3 y MX1508', on]);
+        W.push(['M210 370C390 460 540 500 272 530', '5V / VIN ESP32-C3', 'Alimentación 5V', '#ff9a76', 'Entrada 5V regulada del ESP32-C3 Mini', on]);
+      }
+
+      const drvA = () => profile === 'bikot' ? (S.ena > 0 && S.in1 != S.in2) : (S.in1 > 0 || S.in2 > 0);
+      const drvB = () => profile === 'bikot' ? (S.enb > 0 && S.in3 != S.in4) : (S.in3 > 0 || S.in4 > 0);
+
+      W.push(['M806 155C830 155 835 138 860 138', 'OUT1', 'Motor A', '#ffd166', 'Salida de potencia al motor A', drvA]);
+      W.push(['M806 185C830 185 835 172 860 172', 'OUT2', 'Motor A', '#f4a261', 'Salida de potencia al motor A', drvA]);
+      W.push(['M806 265C830 265 835 282 860 282', 'OUT3', 'Motor B', '#06d6a0', 'Salida de potencia al motor B', drvB]);
+      W.push(['M806 295C830 295 835 316 860 316', 'OUT4', 'Motor B', '#4cc9f0', 'Salida de potencia al motor B', drvB]);
+
+      wr = W.map(([d, a, b, c, t, f]) => {
+        const e = document.createElementNS(NS, 'g');
+        e.setAttribute('class', 'wire');
+        e.setAttribute('tabindex', '0');
+        e.style.color = c;
+        e.innerHTML = `<path class="hit" d="${d}"/><path class="vis" d="${d}" stroke="${c}"/>`;
+        const hl = v => {
+          e.classList.toggle('hl', v);
+          svg.classList.toggle('dim', v);
+          if (v) $('tip').textContent = `${a} a ${b}: ${t}.`;
+        };
+        e.onmouseenter = e.onfocus = () => hl(true);
+        e.onmouseleave = e.onblur = () => hl(false);
+        e.addEventListener('pointerdown', () => hl(true));
+        $('wires').appendChild(e);
+        return [e, f];
+      });
+    }
+
+    function renderPins() {
+      const p = PROFILES[profile];
+      let ph = '';
+      p.pinsLeft.forEach(([n, y]) => ph += `<circle cx="${profile === 'bikot' ? 210 : 210}" cy="${y}" r="5" fill="#d9b44a"/><text class="pl" x="198" y="${y+4}" text-anchor="end">${n}</text>`);
+      const dx = profile === 'bikot' ? 540 : 550;
+      p.pinsDrv.forEach(([n, y]) => ph += `<circle cx="${dx}" cy="${y}" r="5" fill="#d9b44a"/><text class="pl lw" x="${dx+12}" y="${y+4}">${n}</text>`);
+      p.pinsOut.forEach(([n, y]) => ph += `<text class="pl lw" x="782" y="${y+4}" text-anchor="end">${n}</text><circle cx="800" cy="${y}" r="5" fill="#cfd8e3"/>`);
+      $('pin-layer')?.remove();
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('id', 'pin-layer');
+      g.innerHTML = ph;
+      $('wires').before(g);
+    }
 
     function cmd(c) {
-      const m = (a, b, c2, d) => { S.in1 = a; S.in2 = b; S.in3 = c2; S.in4 = d }, sv = v => { S.val = v; S.ena = S.enb = v };
-      const mv = { F: [1, 0, 1, 0], B: [0, 1, 0, 1], R: [1, 0, 0, 1], L: [0, 1, 1, 0] };
-      if (mv[c]) { sv(S.val); m(...mv[c]); }
-      else if ('HGIJ'.includes(c)) {
-        sv(S.val);
-        const d = { H: [1, 0, 0, 0, 1, 0], G: [0, 0, 1, 0, 0, 1], I: [0, 1, 0, 0, 1, 0], J: [0, 0, 0, 1, 0, 1] }[c];
-        m(...d.slice(0, 4));
-        S.ena = d[4] * S.val;
-        S.enb = d[5] * S.val;
-      } else if (c == 'S') { m(0, 0, 0, 0); S.ena = S.enb = 0; }
-      else if (c == 'Y') { S.buz = 1; clearTimeout(hornT); hornT = setTimeout(() => { S.buz = 0; render(); }, 200); }
-      else if (c == 'U' || c == 'W') S.led = 1;
-      else if (c == 'u' || c == 'w') S.led = 0;
-      else if ('1234'.includes(c)) sv([65, 130, 195, 255][c - 1]);
+      const sv = v => {
+        S.val = v;
+        S.ena = S.enb = v;
+      };
+      if (profile === 'bikot') {
+        const m = (a, b, c2, d) => { S.in1 = a; S.in2 = b; S.in3 = c2; S.in4 = d; };
+        const mv = { F: [1, 0, 1, 0], B: [0, 1, 0, 1], R: [1, 0, 0, 1], L: [0, 1, 1, 0] };
+        if (mv[c]) { sv(S.val); m(...mv[c]); }
+        else if ('HGIJ'.includes(c)) {
+          sv(S.val);
+          const d = { H: [1, 0, 0, 0, 1, 0], G: [0, 0, 1, 0, 0, 1], I: [0, 1, 0, 0, 1, 0], J: [0, 0, 0, 1, 0, 1] }[c];
+          m(...d.slice(0, 4));
+          S.ena = d[4] * S.val;
+          S.enb = d[5] * S.val;
+        } else if (c == 'S' || c == 's') { m(0, 0, 0, 0); S.ena = S.enb = 0; }
+        else if (c == 'Y') { S.buz = 1; }
+        else if (c == 'y') { S.buz = 0; }
+        else if (c == 'U' || c == 'W') S.led = 1;
+        else if (c == 'u' || c == 'w') S.led = 0;
+        else if ('1234'.includes(c)) sv([110, 160, 210, 255][c - 1]);
+      } else {
+        const v = S.val;
+        const out = (a, b, c2, d) => { S.in1 = a; S.in2 = b; S.in3 = c2; S.in4 = d; S.ena = Math.max(a, b); S.enb = Math.max(c2, d); };
+        const mapVmax = {
+          F: [v, 0, v, 0],
+          B: [0, v, 0, v],
+          R: [v, 0, 0, v],
+          L: [0, v, v, 0],
+          G: [v, 0, 0, 0],
+          H: [0, 0, v, 0],
+          I: [0, v, 0, 0],
+          J: [0, 0, 0, v]
+        };
+        if (mapVmax[c]) {
+          out(...mapVmax[c]);
+          clearTimeout(watchdogT);
+          watchdogT = setTimeout(() => { cmd('s'); render(); st('Timeout de 400 ms alcanzado: motores detenidos.'); }, 400);
+        } else if (c == 'S' || c == 's') {
+          clearTimeout(watchdogT);
+          out(0, 0, 0, 0);
+        } else if ('1234'.includes(c)) {
+          S.val = [110, 160, 210, 255][c - 1];
+        }
+      }
     }
 
     const send = c => { S.last = c; cmd(c); render(); };
@@ -1134,64 +1590,141 @@ void StopMotors() {
 
     function render() {
       wr.forEach(([e, f]) => e.classList.toggle('on', !!f()));
-      [['A', S.ena, S.in1, S.in2], ['B', S.enb, S.in3, S.in4]].forEach(([m, en, a, b]) => {
-        const w = $('w' + m).style, dir = a == b ? 0 : a ? 1 : -1;
-        if (dir && en > 0) {
-          w.animationDuration = (.2 + (1 - en / 255) * 1.5) + 's';
-          w.animationDirection = dir > 0 ? 'normal' : 'reverse';
-          w.animationPlayState = 'running';
-        } else {
-          w.animationPlayState = 'paused';
-        }
-      });
+      if (profile === 'bikot') {
+        [['A', S.ena, S.in1, S.in2], ['B', S.enb, S.in3, S.in4]].forEach(([m, en, a, b]) => {
+          const w = $('w' + m).style, dir = a == b ? 0 : a ? 1 : -1;
+          if (dir && en > 0) {
+            w.animationDuration = (.2 + (1 - en / 255) * 1.5) + 's';
+            w.animationDirection = dir > 0 ? 'normal' : 'reverse';
+            w.animationPlayState = 'running';
+          } else {
+            w.animationPlayState = 'paused';
+          }
+        });
+      } else {
+        [['A', S.in1, S.in2], ['B', S.in3, S.in4]].forEach(([m, a, b]) => {
+          const w = $('w' + m).style;
+          const pwm = Math.max(a, b);
+          const dir = a > 0 && b === 0 ? 1 : b > 0 && a === 0 ? -1 : 0;
+          if (dir && pwm > 0) {
+            w.animationDuration = (.2 + (1 - pwm / 255) * 1.5) + 's';
+            w.animationDirection = dir > 0 ? 'normal' : 'reverse';
+            w.animationPlayState = 'running';
+          } else {
+            w.animationPlayState = 'paused';
+          }
+        });
+      }
       $('led').classList.toggle('lit', !!S.led);
       $('buzring').classList.toggle('lit', !!S.buz);
+      $('horn').classList.toggle('act', !!S.buz);
       document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('act', +b.dataset.v == S.val));
       $('lights').classList.toggle('act', !!S.led);
-      $('chips').innerHTML = [['ENA', S.ena], ['IN1', S.in1], ['IN2', S.in2], ['IN3', S.in3], ['IN4', S.in4], ['ENB', S.enb], ['Buzzer', S.buz], ['LED', S.led]].map(([n, v]) => `<span class="chip${v ? ' on' : ''}">${n} ${v}</span>`).join('') + `<span class="chip">Último comando: ${S.last}</span><span class="chip">valSpeed ${S.val} (${Math.round(S.val / 2.55)} %)</span>`;
+
+      const chipList = profile === 'bikot'
+        ? [['ENA', S.ena], ['IN1', S.in1], ['IN2', S.in2], ['IN3', S.in3], ['IN4', S.in4], ['ENB', S.enb], ['Buzzer', S.buz], ['LED', S.led]]
+        : [['IN1(PWM)', S.in1], ['IN2(PWM)', S.in2], ['IN3(PWM)', S.in3], ['IN4(PWM)', S.in4]];
+
+      $('chips').innerHTML = chipList.map(([n, v]) => `<span class="chip${v ? ' on' : ''}">${n} ${v}</span>`).join('')
+        + `<span class="chip">Último comando: ${S.last}</span>`
+        + `<span class="chip">valSpeed ${S.val} (${Math.round(S.val / 2.55)} %)</span>`;
     }
 
-    document.querySelectorAll('#ctl button[data-c]').forEach(b => {
+    function renderMaterials() {
+      const M = PROFILES[profile].materials;
+      const key = 'bikotMats_' + profile;
+      let sv = {};
+      try { sv = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+      $('mats').innerHTML = M.map(([n, d], i) => `<label><input type="checkbox" data-i="${i}"${sv[i] ? ' checked' : ''}><span><b>${n}</b><small>${d}</small></span></label>`).join('');
+      const prog = () => {
+        const n = document.querySelectorAll('#mats input:checked').length;
+        $('pb').style.width = n / M.length * 100 + '%';
+        $('pt').textContent = `${n} de ${M.length} componentes listos`;
+      };
+      $('mats').onchange = e => {
+        sv[e.target.dataset.i] = e.target.checked;
+        try { localStorage.setItem(key, JSON.stringify(sv)); } catch (x) {}
+        prog();
+      };
+      prog();
+    }
+
+    function highlightCode() {
+      const src = $(PROFILES[profile].srcId).textContent.trim();
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      $('code').innerHTML = esc(src).replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^#.*$)|\b(\d+)\b|\b(const|void|int|bool|char|unsigned|long|if|else|while|switch|case|break|continue|true|false|default|class|public|override|volatile|size_t|uint8_t)\b|\b([A-Za-z_]\w*)(?=\()/gm, (m, s, p, n, k, f) => `<i class="${s ? 's' : p ? 'p' : n ? 'n' : k ? 'k' : 'f'}">${m}</i>`);
+      return src;
+    }
+
+    let currentCodeText = '';
+
+    function applyProfile(nextProfile) {
+      profile = nextProfile;
+      clearTimeout(watchdogT);
+      Object.assign(S, { ena: 0, in1: 0, in2: 0, in3: 0, in4: 0, enb: 0, buz: 0, led: 0, last: 'ninguno' });
+
+      const p = PROFILES[profile];
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('act', b.dataset.profile === profile));
+      $('page-title').textContent = p.title;
+      $('page-lead').textContent = p.lead;
+      $('code-heading').textContent = p.codeHeading;
+      $('code-note').innerHTML = p.codeNote;
+      $('code-filename').textContent = p.filename;
+
+      $('mcu-bikot').style.display = profile === 'bikot' ? '' : 'none';
+      $('mcu-vmax').style.display = profile === 'vmax' ? '' : 'none';
+      $('drv-l298n').style.display = profile === 'bikot' ? '' : 'none';
+      $('drv-mx1508').style.display = profile === 'vmax' ? '' : 'none';
+      $('acc-bikot').style.display = p.hasAccessories ? '' : 'none';
+
+      $('horn').disabled = !p.hasAccessories;
+      $('lights').disabled = !p.hasAccessories;
+
+      $('info-cards').innerHTML = p.info.map(([h3, txt]) => `<div class="card"><h3>${h3}</h3><p>${txt}</p></div>`).join('');
+      $('guide-body').innerHTML = p.guide.map(([step, conn, why]) => `<tr><td>${step}</td><td>${conn}</td><td>${why}</td></tr>`).join('');
+
+      renderPins();
+      buildWires();
+      renderMaterials();
+      currentCodeText = highlightCode();
+      st(p.statusInit);
+      render();
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => applyProfile(b.dataset.profile));
+    });
+
+    document.querySelectorAll('#pad button[data-c]').forEach(b => {
       const c = b.dataset.c, hold = 'FBLRHGIJ'.includes(c);
       b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('down'); if (hold) b.setPointerCapture(e.pointerId); send(c); });
-      const up = () => { if (b.classList.contains('down')) { b.classList.remove('down'); if (hold) send('S'); } };
+      const up = () => { if (b.classList.contains('down')) { b.classList.remove('down'); if (hold) send('s'); } };
       b.addEventListener('pointerup', up);
       b.addEventListener('pointercancel', up);
       b.addEventListener('keydown', e => { if ((e.key == ' ' || e.key == 'Enter') && !e.repeat) { e.preventDefault(); b.classList.add('down'); send(c); } });
       b.addEventListener('keyup', e => { if (e.key == ' ' || e.key == 'Enter') up(); });
     });
 
-    $('lights').onclick = () => send(S.led ? 'u' : 'U');
+    document.querySelectorAll('.seg button[data-c]').forEach(b => {
+      b.addEventListener('click', () => send(b.dataset.c));
+    });
+
+    const hornBtn = $('horn');
+    hornBtn.addEventListener('pointerdown', e => { if (hornBtn.disabled) return; e.preventDefault(); hornBtn.classList.add('down'); hornBtn.setPointerCapture(e.pointerId); send('Y'); });
+    const hornUp = () => { if (hornBtn.classList.contains('down')) { hornBtn.classList.remove('down'); send('y'); } };
+    hornBtn.addEventListener('pointerup', hornUp);
+    hornBtn.addEventListener('pointercancel', hornUp);
+    hornBtn.addEventListener('keydown', e => { if (!hornBtn.disabled && (e.key == ' ' || e.key == 'Enter') && !e.repeat) { e.preventDefault(); hornBtn.classList.add('down'); send('Y'); } });
+    hornBtn.addEventListener('keyup', e => { if (e.key == ' ' || e.key == 'Enter') hornUp(); });
+
+    $('lights').onclick = () => { if (!$('lights').disabled) send(S.led ? 'u' : 'U'); };
     document.addEventListener('pointerdown', e => { if (!e.target.closest('.wire')) { svg.classList.remove('dim'); wr.forEach(([w]) => w.classList.remove('hl')); } });
-    st('Cliente Bluetooth conectado a Bikot_Car.');
-    render();
 
-    const M = [['ESP32 DevKit V1', 'Placa de 30 pines con Bluetooth Classic'], ['Módulo L298N', 'Puente H doble con disipador'], ['2 motorreductores TT amarillos', 'Con sus ruedas'], ['Chasis de 2 ruedas', 'Con rueda loca'], ['2 baterías 18650', 'Cargadas y en serie, 7,4 V'], ['Porta pilas 2×18650', 'Con cables rojo y negro'], ['Buzzer activo', 'Suena al recibir tensión'], ['LED', 'Del color que prefieras'], ['Resistencia de 220 a 330 Ω', 'Limita la corriente del LED'], ['Cables Dupont', 'Hembra-hembra y macho-hembra'], ['Cable micro-USB', 'Para cargar el código en el ESP32']];
-    let sv = {};
-    try { sv = JSON.parse(localStorage.getItem('bikotMats') || '{}'); } catch (e) {}
-    $('mats').innerHTML = M.map(([n, d], i) => `<label><input type="checkbox" data-i="${i}"${sv[i] ? ' checked' : ''}><span><b>${n}</b><small>${d}</small></span></label>`).join('');
-    
-    const prog = () => {
-      const n = document.querySelectorAll('#mats input:checked').length;
-      $('pb').style.width = n / M.length * 100 + '%';
-      $('pt').textContent = `${n} de ${M.length} componentes listos`;
-    };
-    
-    $('mats').onchange = e => {
-      sv[e.target.dataset.i] = e.target.checked;
-      try { localStorage.setItem('bikotMats', JSON.stringify(sv)); } catch (x) {}
-      prog();
-    };
-    prog();
-
-    const src = $('src').textContent.trim(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    $('code').innerHTML = esc(src).replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^#.*$)|\b(\d+)\b|\b(const|void|int|bool|char|unsigned|long|if|else|while|switch|case|break|continue|true|false|default)\b|\b([A-Za-z_]\w*)(?=\()/gm, (m, s, p, n, k, f) => `<i class="${s ? 's' : p ? 'p' : n ? 'n' : k ? 'k' : 'f'}">${m}</i>`);
-    
     $('copy').onclick = async () => {
       let ok = false;
-      try { await navigator.clipboard.writeText(src); ok = true; } catch (e) {
+      try { await navigator.clipboard.writeText(currentCodeText); ok = true; } catch (e) {
         const t = document.createElement('textarea');
-        t.value = src;
+        t.value = currentCodeText;
         document.body.appendChild(t);
         t.select();
         try { ok = document.execCommand('copy'); } catch (x) {}
@@ -1202,6 +1735,8 @@ void StopMotors() {
       b.classList.toggle('done', ok);
       setTimeout(() => { b.textContent = 'Copiar código'; b.classList.remove('done'); }, 2200);
     };
+
+    applyProfile('bikot');
   </script>
 </body>
 </html>
