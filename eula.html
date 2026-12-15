@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acuerdos de Licencia (EULA) - Juegos de Bikot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <style>
+    :root {
+      --color-naranja-principal: #EA7900;
+      --color-naranja-claro: #ffb86c;
+      --color-naranja-fuerte: #CC6600;
+      --color-fondo: #282c34;
+      --color-tablero: #3b4252;
+      --color-cian: #00bcd4;
+      --color-texto: #FFFFFF;
+      --color-negro-oscuro: #000000;
+      --header-height: 60px;
+      --halftone-size: 8px;
+      --grad-start: -10%;
+      --grad-end: 85%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: 'Bikot';
+      /* Ajusta la ruta si eula.html no esta un nivel dentro de la web */
+      src: url('../fonts/Bikot.woff2') format('woff2'),
+           url('../fonts/Bikot.ttf') format('truetype'),
+           url('../fonts/Bikot.woff') format('woff'),
+           url('../fonts/Bikot.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: block;
+    }
+
+    [class^="icon-"], [class*=" icon-"] {
+      font-family: 'Bikot' !important;
+      speak: never;
+      font-style: normal;
+      font-weight: normal;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .icon-Bikot:before { content: "\e900"; }
+
+    html { scroll-padding-top: calc(var(--header-height) + 16px); }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--color-fondo);
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: var(--header-height);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Barra superior reciclada de Bikot ===== */
+    .header-bar {
+      width: 100%;
+      height: 60px;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      overflow: visible;
+    }
+
+    .header-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background-color: var(--color-naranja-principal, #EA7900);
+      box-shadow: 0 2px 4px rgba(0,0,0,.3);
+      z-index: -2;
+      width: 0;
+      animation: headerSlide 3s cubic-bezier(.25,1,.5,1) forwards;
+    }
+
+    .header-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle at center, #fff 0%, #000 65%),
+                        radial-gradient(circle at center, #fff 0%, #000 65%),
+                        linear-gradient(90deg, #fff var(--grad-start), #000 var(--grad-end));
+      background-size: var(--halftone-size) var(--halftone-size), var(--halftone-size) var(--halftone-size), 100% 100%;
+      background-position: 0 0, calc(var(--halftone-size)/2) calc(var(--halftone-size)/2), 0 0;
+      background-blend-mode: screen, screen, multiply;
+      filter: contrast(18);
+      mix-blend-mode: multiply;
+      width: 0;
+      animation: headerSlide 3s cubic-bezier(.25,1,.5,1) forwards;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+
+    .app-title-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .app-icon-header-custom {
+      font-size: 79px !important;
+      margin-right: 12px;
+      line-height: 1;
+      display: inline-block;
+      animation: iconIntro 3s cubic-bezier(.25,1,.5,1) forwards;
+    }
+
+    .app-title-superposition {
+      font-family: 'Bikot', 'Montserrat', 'Syne', 'Outfit', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 30%, #ffb86c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 20px rgba(0,0,0,.15);
+      white-space: normal;
+      transition: transform .3s ease;
+      opacity: 0;
+      animation: textFadeIn 2s ease-out forwards;
+      padding-right: 12px;
+    }
+
+    @keyframes headerSlide {
+      0%, 29% { width: 0; opacity: 0; }
+      30% { width: 80px; opacity: 1; }
+      100% { width: 100%; opacity: 1; }
+    }
+
+    @keyframes iconIntro {
+      0% { transform: translate(calc(50vw - 50px), calc(50vh - 30px)) scale(3) rotateY(180deg); color: #EA7900; }
+      20% { transform: translate(calc(50vw - 50px), calc(50vh - 30px)) scale(3) rotateY(0deg); color: #EA7900; }
+      50% { transform: translate(0, 0) scale(1) rotateY(0deg); color: #EA7900; }
+      80%, 100% { transform: translate(0, 0) scale(1) rotateY(0deg); color: #000; }
+    }
+
+    @keyframes textFadeIn {
+      0%, 55% { opacity: 0; transform: translateX(-20px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===== Contenido ===== */
+    main { width: 100%; max-width: 860px; padding: 32px 20px 48px; flex: 1; }
+
+    .eula-head h1 { color: var(--color-naranja-principal); font-size: 2rem; margin-bottom: 6px; }
+    .eula-head .meta { color: #9aa3b2; font-size: 0.9rem; margin-bottom: 20px; }
+
+    .notice {
+      background: var(--color-tablero);
+      border-left: 5px solid var(--color-cian);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .notice i { color: var(--color-cian); margin-right: 8px; }
+
+    nav.toc {
+      background: #20242b;
+      border: 1px solid #3d4452;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 30px;
+    }
+    nav.toc h2 { font-size: 1rem; color: var(--color-naranja-claro); margin-bottom: 10px; }
+    nav.toc ol { padding-left: 20px; columns: 2; column-gap: 30px; }
+    nav.toc li { margin-bottom: 4px; font-size: 0.9rem; }
+    nav.toc a { color: #c9d1dd; text-decoration: none; }
+    nav.toc a:hover { color: var(--color-naranja-claro); text-decoration: underline; }
+
+    section.clause { margin-bottom: 28px; }
+    section.clause h2 {
+      color: var(--color-naranja-principal);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #3d4452;
+    }
+    section.clause h2 .sec { color: var(--color-cian); margin-right: 6px; }
+    section.clause p, section.clause li { line-height: 1.65; font-size: 1rem; margin-bottom: 10px; }
+    section.clause ul { padding-left: 22px; margin-bottom: 10px; }
+    section.clause code {
+      background: #20242b;
+      color: var(--color-naranja-claro);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+    a.ext { color: var(--color-cian); text-decoration: none; font-weight: bold; }
+    a.ext:hover { color: var(--color-naranja-claro); text-decoration: underline; }
+
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 0.92rem;
+    }
+    table.data th, table.data td { border: 1px solid #3d4452; padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.data th { background: var(--color-tablero); color: var(--color-naranja-claro); }
+
+    .accept-box {
+      background: var(--color-tablero);
+      border: 1px solid var(--color-naranja-principal);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 30px;
+      line-height: 1.6;
+    }
+    .accept-box i { color: var(--color-naranja-principal); margin-right: 8px; }
+
+    .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--color-naranja-principal);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.92rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: var(--color-naranja-fuerte); }
+    .btn:active { transform: scale(0.97); }
+    .btn i { margin-right: 8px; }
+    .btn.secondary { background: var(--color-tablero); border: 1px solid #4b5468; }
+    .btn.secondary:hover { background: #4b5468; }
+
+    footer { width: 100%; text-align: center; padding: 16px 10px; color: #6b7280; font-size: 0.8rem; }
+
+    @media (max-width: 768px) {
+      :root { --halftone-size: 6px; --grad-start: -30%; --grad-end: 110%; --header-height: 52px; }
+      nav.toc ol { columns: 1; }
+      .eula-head h1 { font-size: 1.6rem; }
+      table.data { display: block; overflow-x: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header-bar::before, .header-bar::after { animation: none; width: 100%; }
+      .app-icon-header-custom { animation: none; color: #000; }
+      .app-title-superposition { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header-bar">
+    <div class="header-content">
+      <div class="app-title-container">
+        <i class="icon-Bikot app-icon-header-custom"></i>
+        <span class="app-title-superposition">Bikot&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eula-head">
+      <h1>Acuerdos de Licencia de Usuario Final (EULA)</h1>
+      <p class="meta">Última actualización: 11 de diciembre de 2026</p>
+    </div>
+
+    <div class="notice">
+      <i class="fa-solid fa-circle-info"></i>
+      Este documento regula el uso de los juegos <strong>publicados por Bikot</strong>, proyectos de desarrollo independiente. Léelo antes de descargar, instalar o jugar cualquiera de ellos. Si no estás de acuerdo con estos términos, no utilices los juegos.
+    </div>
+
+    <nav class="toc" aria-label="Contenido">
+      <h2><i class="fa-solid fa-list"></i> Contenido</h2>
+      <ol>
+        <li><a href="#aceptacion">Aceptación de los acuerdos</a></li>
+        <li><a href="#definiciones">Definiciones</a></li>
+        <li><a href="#licencia">Licencia de uso</a></li>
+        <li><a href="#restricciones">Restricciones</a></li>
+        <li><a href="#version">Versión web, APK y estado de desarrollo</a></li>
+        <li><a href="#cuenta">Cuenta de Google y autenticación</a></li>
+        <li><a href="#puntuaciones">Puntuaciones local y clasificación global</a></li>
+        <li><a href="#datos">Datos que se almacenan</a></li>
+        <li><a href="#terceros">Servicios de terceros</a></li>
+        <li><a href="#conducta">Conducta y juego limpio</a></li>
+        <li><a href="#propiedad">Propiedad intelectual</a></li>
+        <li><a href="#privacidad">Privacidad, conservación y eliminación</a></li>
+        <li><a href="#menores">Menores de edad</a></li>
+        <li><a href="#garantias">Exención de garantías</a></li>
+        <li><a href="#responsabilidad">Limitación de responsabilidad</a></li>
+        <li><a href="#cambios">Cambios y terminación</a></li>
+        <li><a href="#ley">Ley aplicable</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <section class="clause" id="aceptacion">
+      <h2><span class="sec">§1</span> Aceptación de los acuerdos</h2>
+      <p>Al descargar o instalar cualquier APK de juegos de Bikot, o al jugar en línea desde el navegador, confirmas que has leído y aceptas estos Acuerdos de Licencia (EULA). Esta aceptación aplica a todos los juegos y formas de acceso dentro del Ecosistema Bikot, incluidas las versiones web alojadas en <code>game.bikotworl.com</code> y <code>bikotworl.com</code>.</p>
+    </section>
+
+    <section class="clause" id="definiciones">
+      <h2><span class="sec">§2</span> Definiciones</h2>
+      <ul>
+        <li><strong>Juegos:</strong> el conjunto de videojuegos y minijuegos publicados por Bikot (incluidos títulos actuales, futuras entregas y versiones de prueba), tanto en su versión web como en su versión APK o de aplicación.</li>
+        <li><strong>Desarrollador:</strong> Bikot / gatosauriocrack, desarrollador independiente.</li>
+        <li><strong>Usuario:</strong> toda persona que descarga, instala o utiliza cualquiera de los Juegos.</li>
+        <li><strong>Clasificación global:</strong> las tablas o registros de puntuaciones alojados en Firestore y mostrados en las páginas de récords o marcadores de los Juegos que incluyan esta función.</li>
+        <li><strong>Ecosistema Bikot:</strong> los sitios, juegos, descargas y contenidos publicados bajo <code>bikotworl.com</code> y <code>game.bikotworl.com</code>.</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="licencia">
+      <h2><span class="sec">§3</span> Licencia de uso</h2>
+      <p>El Desarrollador te concede una licencia personal, limitada, revocable, no exclusiva e intransferible para usar los Juegos con fines de entretenimiento personal y no comercial. Los Juegos se licencian, no se venden; no adquieres ningún derecho de propiedad sobre ellos.</p>
+    </section>
+
+    <section class="clause" id="restricciones">
+      <h2><span class="sec">§4</span> Restricciones</h2>
+      <p>Queda prohibido, salvo autorización expresa y por escrito del Desarrollador:</p>
+      <ul>
+        <li>Copiar, redistribuir, vender, alquilar o sublicenciar cualquiera de los Juegos o sus archivos APK.</li>
+        <li>Descompilar, desensamblar o intentar obtener el código fuente más allá de lo que la ley permita de forma imperativa.</li>
+        <li>Publicar versiones modificadas de los Juegos o hacerlas pasar por oficiales.</li>
+        <li>Eliminar avisos de autoría o identidad visual del Ecosistema Bikot.</li>
+        <li>Interferir con el funcionamiento de los Juegos, de Firebase o de las funciones de clasificación o datos en línea (véase §10).</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="version">
+      <h2><span class="sec">§5</span> Versión web, APK y estado de desarrollo</h2>
+      <p>Los Juegos están en desarrollo activo y pueden publicarse en distintas fases, incluidas versiones web, pruebas o APK. Es posible que existan errores, que las mecánicas o funciones cambien, que se reinicien clasificaciones o que algún juego o versión deje de estar disponible sin previo aviso.</p>
+      <p>Los archivos y APKs solo deben descargarse desde los enlaces oficiales del Ecosistema Bikot (como <a class="ext" href="https://bikotworl.com/Web/" rel="noopener">el catálogo web de Bikot</a> o sus secciones de juegos y descargas). El Desarrollador no responde por copias obtenidas de otras fuentes.</p>
+    </section>
+
+    <section class="clause" id="cuenta">
+      <h2><span class="sec">§6</span> Cuenta de Google y autenticación</h2>
+      <p>Jugar de forma local no requiere cuenta en los juegos que admitan modo sin sesión. Cuando un Juego ofrezca clasificación global o funciones vinculadas a cuenta e inicies sesión con tu cuenta de Google mediante Firebase Authentication (ventana emergente de Google), la sesión se mantiene en tu dispositivo con persistencia local hasta que cierres sesión o borres los datos del navegador o de la aplicación.</p>
+      <p>Eres responsable de la seguridad de tu cuenta de Google. El Desarrollador no recibe ni almacena tu contraseña de Google.</p>
+    </section>
+
+    <section class="clause" id="puntuaciones">
+      <h2><span class="sec">§7</span> Puntuaciones local y clasificación global</h2>
+      <ul>
+        <li><strong>Puntuación local:</strong> los Juegos pueden guardar tus mejores puntajes, configuraciones o progresos en el almacenamiento local de tu navegador o dispositivo (<code>localStorage</code> o equivalente). Estos datos permanecen en tu equipo y pueden perderse si limpias los datos del sitio o desinstalas la aplicación.</li>
+        <li><strong>Clasificación global:</strong> en los Juegos con tabla en línea, si has iniciado sesión, tu puntaje, el nombre de usuario mostrado y los parámetros aplicables de la partida (por ejemplo, nivel o velocidad) pueden enviarse a Firestore y mostrarse públicamente.</li>
+        <li><strong>Orden y visualización:</strong> las tablas de clasificación pueden ordenar, filtrar o limitar los registros mostrados y actualizarse de forma periódica según el diseño de cada Juego.</li>
+        <li><strong>Sin garantía de permanencia:</strong> el Desarrollador puede corregir, ocultar, reiniciar o eliminar puntuaciones por errores técnicos, sospecha de trampas o mantenimiento.</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="datos">
+      <h2><span class="sec">§8</span> Datos que se almacenan</h2>
+      <p>Cuando un Juego utiliza autenticación de Google y almacenamiento en la nube mediante Firebase Firestore (como el proyecto <code>bikotgame</code>), pueden registrarse datos asociados a tu perfil y a las puntuaciones enviadas:</p>
+      <table class="data">
+        <thead>
+          <tr><th>Tipo de registro</th><th>Datos habituales</th><th>Finalidad</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tablas de clasificación</td>
+            <td>Identificador de usuario (<code>uid</code>), nombre de usuario (<code>username</code>), puntaje, modo o velocidad y marca de tiempo</td>
+            <td>Mostrar las puntuaciones en las tablas o clasificaciones habilitadas; la información visible en la tabla es pública.</td>
+          </tr>
+          <tr>
+            <td>Perfil de jugador</td>
+            <td>Identificador de usuario (<code>uid</code>), nombre visible (<code>displayName</code>), correo electrónico, foto de perfil, fecha de creación y mejores marcas</td>
+            <td>Vincular tu cuenta de Google con tu perfil dentro de los Juegos y mantener tus registros asociados.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Tu nombre de usuario y puntaje pueden ser vistos por cualquier persona que consulte una clasificación pública. Tu correo electrónico y foto de perfil se usan para identificar tu cuenta y no se publican en las tablas abiertas, salvo que se indique expresamente lo contrario.</p>
+    </section>
+
+    <section class="clause" id="terceros">
+      <h2><span class="sec">§9</span> Servicios de terceros</h2>
+      <p>Los Juegos pueden depender de servicios de terceros, entre ellos Google (inicio de sesión), Firebase (autenticación y base de datos) y proveedores de bibliotecas de iconos, fuentes o alojamiento de archivos. El uso de esos servicios está sujeto a sus propios términos y políticas de privacidad. El Desarrollador no controla su disponibilidad ni su funcionamiento.</p>
+    </section>
+
+    <section class="clause" id="conducta">
+      <h2><span class="sec">§10</span> Conducta y juego limpio</h2>
+      <p>Al utilizar cualquiera de los Juegos y sus funciones en línea te comprometes a no:</p>
+      <ul>
+        <li>Enviar puntuaciones falsas, manipuladas o generadas con herramientas externas, scripts o modificaciones del cliente.</li>
+        <li>Intentar acceder, modificar o borrar datos de otros usuarios o de las bases de datos fuera de los mecanismos permitidos de los Juegos.</li>
+        <li>Usar nombres de usuario ofensivos, que suplanten a otras personas o que infrinjan derechos de terceros.</li>
+        <li>Sobrecargar o intentar interrumpir los servicios asociados a los Juegos.</li>
+      </ul>
+      <p>El incumplimiento puede dar lugar a la eliminación de puntuaciones, la restricción de acceso a funciones en línea o la revocación de la licencia.</p>
+    </section>
+
+    <section class="clause" id="propiedad">
+      <h2><span class="sec">§11</span> Propiedad intelectual</h2>
+      <p>Los Juegos, su código, diseño, mecánicas, identidad visual (incluida la fuente e iconografía Bikot), nombres, logotipos y contenido son propiedad del Desarrollador o se usan bajo licencia, y están protegidos por las leyes de propiedad intelectual aplicables. Las bibliotecas y recursos de terceros (por ejemplo Font Awesome o Firebase) conservan sus propias licencias.</p>
+    </section>
+
+    <section class="clause" id="privacidad">
+      <h2><span class="sec">§12</span> Privacidad, conservación y eliminación</h2>
+      <p>Los datos se usan únicamente para operar los Juegos, la autenticación y las funciones de clasificación o progreso cuando correspondan. No se venden. Se conservan mientras tu cuenta o registro de jugador esté activo o mientras sean necesarios para el funcionamiento del servicio.</p>
+      <p>Puedes solicitar el acceso, la corrección o la eliminación de tus datos escribiendo a <a class="ext" href="mailto:bikot.worl@gmail.com">bikot.worl@gmail.com</a> desde el correo asociado a tu cuenta, indicando el juego y tu nombre de usuario. También puedes borrar los datos locales desde la configuración de tu navegador o dispositivo.</p>
+    </section>
+
+    <section class="clause" id="menores">
+      <h2><span class="sec">§13</span> Menores de edad</h2>
+      <p>Si eres menor de edad según la ley de tu país, debes contar con el permiso de tu madre, padre o tutor antes de iniciar sesión con una cuenta de Google y participar en clasificaciones o funciones en línea. Los Juegos no están dirigidos a recopilar deliberadamente datos de niños sin ese consentimiento.</p>
+    </section>
+
+    <section class="clause" id="garantias">
+      <h2><span class="sec">§14</span> Exención de garantías</h2>
+      <p>Los Juegos se ofrecen "tal cual" y "según disponibilidad", sin garantías de ningún tipo, expresas o implícitas, incluidas las de funcionamiento ininterrumpido, ausencia de errores o idoneidad para un fin particular, en la medida permitida por la ley aplicable.</p>
+    </section>
+
+    <section class="clause" id="responsabilidad">
+      <h2><span class="sec">§15</span> Limitación de responsabilidad</h2>
+      <p>En la medida permitida por la ley, el Desarrollador no será responsable por daños indirectos, pérdida de datos, pérdida de puntuaciones o progresos, ni interrupciones del servicio derivados del uso o la imposibilidad de uso de los Juegos. Esta cláusula no limita derechos que la ley no permita excluir.</p>
+    </section>
+
+    <section class="clause" id="cambios">
+      <h2><span class="sec">§16</span> Cambios y terminación</h2>
+      <p>El Desarrollador puede actualizar estos Acuerdos cuando los Juegos o el ecosistema cambien. La fecha de la última actualización aparece al inicio de este documento; el uso continuado de los Juegos tras una actualización implica su aceptación. Puedes terminar este acuerdo en cualquier momento dejando de usar los Juegos y desinstalándolos. El Desarrollador puede suspender o terminar tu acceso si incumples estos términos.</p>
+    </section>
+
+    <section class="clause" id="ley">
+      <h2><span class="sec">§17</span> Ley aplicable</h2>
+      <p>Estos Acuerdos se interpretan conforme a las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes buscarán primero una solución amistosa mediante el contacto indicado abajo.</p>
+    </section>
+
+    <section class="clause" id="contacto">
+      <h2><span class="sec">§18</span> Contacto</h2>
+      <p>Para dudas sobre este EULA, solicitudes sobre tus datos o reportes de errores o abusos en cualquiera de los Juegos, escribe a <a class="ext" href="mailto:bikot.worl@gmail.com">bikot.worl@gmail.com</a>.</p>
+    </section>
+
+    <div class="accept-box">
+      <i class="fa-solid fa-circle-check"></i>
+      Al descargar, instalar o jugar cualquiera de los juegos de Bikot aceptas estos Acuerdos de Licencia.
+      <div class="links-row">
+        <a class="btn" href="https://bikotworl.com/Web/"><i class="fa-solid fa-gamepad" style="color: #000000 !important;" aria-hidden="true"></i>Más juegos y contenido</a>
+        <a class="btn secondary" href="mailto:bikot.worl@gmail.com"><i class="fa-solid fa-envelope"></i>Contacto</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="copyright-year"></span> Bikot. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    var y = document.getElementById('copyright-year');
+    if (y) { y.textContent = new Date().getFullYear(); }
+  </script>
+</body>
+</html>
